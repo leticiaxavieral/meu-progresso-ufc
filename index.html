@@ -3,750 +3,464 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Controle de Progresso Acadêmico — Administração (UFC)</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=BWFAQLIa5hbfI-bUoWMHaOiMUbxNH-rQXaEyPbMs6Lg21dew4nZB3YEI9F1u1fYNoQPW_9rd1h7yzeTEf_ewl77oDYvQmccapTrLTKHmnODj8msX9_ca9T-wJ8myPU2NP2ana7F3z3w9_lJ8xoXe4UppVLsL7Wx2RC2fzYKvSSSQnzqyuI8q80_Cm--mzGX0Rq2egoqzChiSWoWLzMZx954TVM_CfeMyEQ1-mlbe6hANL_2wCW14awhYI1PBxWFW8BGHfWEWu80V6A8rEHGxWIXMJzI7b0snFzaDC60vluxC_bJ6pIM8fpwswMUSGzvC" charset="UTF-8"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <title>Controle de Progresso Acadêmico • Administração UFC</title>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#090E1A',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#1E3A8A',
+            },
+            royal: {
+              600: '#2563EB',
+              500: '#3B82F6',
+              400: '#60A5FA',
+            },
+            skypro: {
+              600: '#0284C7',
+              500: '#0EA5E9',
+              100: '#E0F2FE',
+            },
+            slatepro: {
+              700: '#334155',
+              600: '#475569',
+              500: '#64748B',
+              400: '#94A3B8',
+              300: '#CBD5E1',
+              200: '#E2E8F0',
+              100: '#F1F5F9',
+              50: '#F8FAFC',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg-canvas: #eef2f6;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f4f7fa;
-      --bg-muted: #e6ecf2;
-      --border-light: #d7e0ea;
-      --border-strong: #b8c6d6;
-
-      --text-primary: #0f233c;
-      --text-secondary: #3b526b;
-      --text-muted: #64788f;
-
-      --navy-900: #0b2545;
-      --navy-800: #13315c;
-      --navy-700: #1d4ed8;
-      --blue-600: #2563eb;
-      --blue-500: #3b82f6;
-      --blue-100: #dbeafe;
-      --blue-50: #eff6ff;
-
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
-
-      --success-bg: #e0f2fe;
-      --success-text: #0369a1;
-      --warn-bg: #eef2ff;
-      --warn-text: #1e40af;
-
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 1px 3px rgba(11, 37, 69, 0.06), 0 1px 2px rgba(11, 37, 69, 0.04);
-      --shadow-md: 0 6px 18px rgba(11, 37, 69, 0.08);
+    /* Estilização refinada de barra de rolagem em azul/cinza */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
     }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
     }
-
-    /* Top Header */
-    .topbar {
-      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, #1e3a8a 100%);
-      color: #ffffff;
-      padding: 20px 28px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: var(--shadow-md);
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
     }
-
-    .topbar-inner {
-      max-width: 1380px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    .tab-btn-active {
+      background-color: #1E3A8A;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
     }
-
-    .brand-block h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      background: rgba(255, 255, 255, 0.14);
-      color: #dbeafe;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .brand-block p {
-      font-size: 0.86rem;
-      color: #cbd5e1;
-      margin-top: 4px;
-    }
-
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.16s ease;
-      text-decoration: none;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.1);
-      color: #f8fafc;
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-primary {
-      background: var(--blue-600);
-      color: #ffffff;
-      border-color: var(--blue-600);
-    }
-
-    .btn-primary:hover {
-      background: #1d4ed8;
-    }
-
-    .btn-secondary {
-      background: var(--slate-100);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover {
-      background: var(--slate-200);
-    }
-
-    .btn-danger-soft {
-      background: #f1f5f9;
+    .tab-btn-inactive {
+      background-color: transparent;
       color: #334155;
-      border-color: #cbd5e1;
     }
-
-    .btn-danger-soft:hover {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
-
-    /* Navigation Tabs */
-    .nav-wrap {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-light);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .nav-tabs {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 0 28px;
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .nav-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      padding: 13px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--slate-600);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      color: var(--navy-900);
-      background: var(--bg-subtle);
-    }
-
-    .tab-btn.active {
-      color: var(--blue-600);
-      border-bottom-color: var(--blue-600);
-      background: var(--blue-50);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1380px;
-      margin: 24px auto 48px;
-      padding: 0 28px;
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-      animation: fadeIn 0.2s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(3px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Notice Banner */
-    .notice-banner {
-      background: linear-gradient(90deg, #eff6ff 0%, #f1f5f9 100%);
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid var(--blue-600);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      margin-bottom: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-    }
-
-    .notice-banner strong {
-      color: var(--navy-900);
-    }
-
-    .rule-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid var(--navy-800);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-    }
-
-    .rule-box ul {
-      margin-left: 18px;
-      margin-top: 4px;
-    }
-
-    .rule-box li {
-      margin-bottom: 4px;
-    }
-
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    .kpi-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--navy-800), var(--blue-500));
-    }
-
-    .kpi-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--slate-500);
-    }
-
-    .kpi-value {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      margin: 6px 0 4px;
-      letter-spacing: -0.02em;
-    }
-
-    .kpi-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Section Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-      gap: 20px;
-      margin-bottom: 22px;
-    }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 20px;
-    }
-
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--navy-900);
-    }
-
-    .card-subtitle {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Progress Bars */
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: var(--slate-200);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--navy-800), var(--blue-500));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    /* Tables */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      background: var(--bg-surface);
-    }
-
-    thead {
-      background: var(--slate-100);
-      color: var(--navy-900);
-    }
-
-    th {
-      text-align: left;
-      padding: 11px 12px;
-      font-weight: 700;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      border-bottom: 1px solid var(--border-strong);
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-light);
-      color: var(--text-primary);
-      vertical-align: middle;
-    }
-
-    tbody tr:hover {
-      background: var(--blue-50);
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Status Badges & Controls */
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .pill-done {
-      background: var(--blue-100);
-      color: var(--navy-900);
-      border: 1px solid #93c5fd;
-    }
-
-    .pill-doing {
-      background: #e0f2fe;
-      color: #075985;
-      border: 1px solid #7dd3fc;
-    }
-
-    .pill-todo {
-      background: var(--slate-100);
-      color: var(--slate-600);
-      border: 1px solid var(--slate-200);
-    }
-
-    select, input[type="text"], input[type="number"], input[type="date"], textarea {
-      font-family: inherit;
-      font-size: 0.84rem;
-      color: var(--text-primary);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      padding: 6px 9px;
-      transition: border-color 0.15s ease;
-    }
-
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--blue-600);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
-    .input-sm {
-      width: 86px;
-    }
-
-    .input-xs {
-      width: 68px;
-    }
-
-    /* Filters Bar */
-    .filters-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-      align-items: center;
-    }
-
-    .filters-bar .search-input {
-      flex: 1 1 240px;
-      min-width: 200px;
-    }
-
-    /* Form Grid */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .form-field label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--slate-600);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    /* Chart Box */
-    .chart-box {
-      position: relative;
-      height: 270px;
-      width: 100%;
-    }
-
-    /* Guide Cards */
-    .guide-item {
-      padding: 12px 14px;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      margin-bottom: 10px;
-    }
-
-    .guide-item strong {
-      color: var(--navy-900);
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--navy-900);
-      color: #ffffff;
-      padding: 11px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      border-left: 4px solid var(--blue-500);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.22s ease;
-      z-index: 99;
-      pointer-events: none;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 640px) {
-      .topbar, .container {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-      .nav-tabs {
-        padding: 0 12px;
-      }
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .kpi-value {
-        font-size: 1.45rem;
-      }
+    .tab-btn-inactive:hover {
+      background-color: #E2E8F0;
+      color: #0F172A;
     }
   </style>
 </head>
-<body>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-block">
-        <h1>
-          Controle de Progresso Acadêmico
-          <span class="brand-badge">Administração • UFC</span>
-        </h1>
-        <p>Acompanhamento de disciplinas, carga horária, creditação/integralização, TCC, eventos e plano de estudos</p>
+  <!-- Toast / Notificação Flutuante (substitui alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Modal de Confirmação Personalizado -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-900/10 text-blue-900 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Confirmar ação</h3>
       </div>
-      <div class="topbar-actions">
-        <button class="btn btn-ghost" onclick="exportJSON()" title="Exportar dados em JSON">Exportar JSON</button>
-        <label class="btn btn-ghost" title="Importar backup JSON">
-          Importar JSON
-          <input type="file" id="importJsonInput" accept=".json" style="display:none" onchange="importJSON(event)" />
-        </label>
-        <button class="btn btn-primary" onclick="exportCSV()">Exportar CSV</button>
-        <button class="btn btn-danger-soft" onclick="resetAllData()">Resetar</button>
+      <p id="confirm-message" class="text-sm text-slate-600 leading-relaxed mb-6">Deseja realmente restaurar os dados originais da planilha?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          Cancelar
+        </button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-900 hover:bg-blue-800 transition shadow-sm">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Superior -->
+  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <!-- Identidade e Título -->
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-400/30 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Controle de Progresso Acadêmico</h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                UFC • Dados Sincronizados
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Bacharelado em Administração • Matriz Curricular (3.004h mínimas / 3.008h quadro)
+            </p>
+          </div>
+        </div>
+
+        <!-- Barra de Ações Globais -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Filtro Global Rápido -->
+          <div class="flex items-center bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5">
+            <label for="global-semester-filter" class="text-xs font-medium text-slate-400 mr-2">Filtro Rápido:</label>
+            <select id="global-semester-filter" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer">
+              <option value="Todos" class="bg-slate-900 text-white">Toda a Matriz (74)</option>
+              <option value="1º Semestre" class="bg-slate-900 text-white">1º Semestre</option>
+              <option value="2º Semestre" class="bg-slate-900 text-white">2º Semestre</option>
+              <option value="3º Semestre" class="bg-slate-900 text-white">3º Semestre</option>
+              <option value="4º Semestre" class="bg-slate-900 text-white">4º Semestre</option>
+              <option value="5º Semestre" class="bg-slate-900 text-white">5º Semestre</option>
+              <option value="6º Semestre" class="bg-slate-900 text-white">6º Semestre</option>
+              <option value="8º Semestre" class="bg-slate-900 text-white">8º Semestre</option>
+              <option value="Optativas" class="bg-slate-900 text-white">Optativas</option>
+            </select>
+          </div>
+
+          <button id="btn-export-report" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            Exportar Relatório
+          </button>
+
+          <button id="btn-reset-data" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            Resetar Dados
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
-  <nav class="nav-wrap">
-    <div class="nav-tabs" role="tablist">
-      <button class="tab-btn active" data-tab="painel" onclick="switchTab('painel')">Painel</button>
-      <button class="tab-btn" data-tab="disciplinas" onclick="switchTab('disciplinas')">Disciplinas</button>
-      <button class="tab-btn" data-tab="horas" onclick="switchTab('horas')">Horas e Certificados</button>
-      <button class="tab-btn" data-tab="tcc" onclick="switchTab('tcc')">TCC</button>
-      <button class="tab-btn" data-tab="eventos" onclick="switchTab('eventos')">Eventos e Oportunidades</button>
-      <button class="tab-btn" data-tab="planejamento" onclick="switchTab('planejamento')">Planejamento</button>
-      <button class="tab-btn" data-tab="leia-me" onclick="switchTab('leia-me')">Leia-me</button>
+  <!-- Barra de Navegação por Abas -->
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-1.5 overflow-x-auto py-2.5 no-scrollbar" role="tablist">
+        <button data-tab="overview" class="tab-btn tab-btn-active whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+          </svg>
+          Visão Geral (Painel)
+        </button>
+
+        <button data-tab="subjects" class="tab-btn tab-btn-inactive whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          Mapa de Disciplinas (74)
+        </button>
+
+        <button data-tab="certificates" class="tab-btn tab-btn-inactive whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+          </svg>
+          Carga Horária & Certificados
+        </button>
+
+        <button data-tab="tcc" class="tab-btn tab-btn-inactive whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+          </svg>
+          Acompanhamento TCC
+        </button>
+
+        <button data-tab="planning" class="tab-btn tab-btn-inactive whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+          </svg>
+          Planejamento & Eventos
+        </button>
+      </div>
     </div>
   </nav>
 
-  <main class="container">
-    <div class="notice-banner">
-      <div>
-        <strong>Aviso curricular:</strong> O quadro de componentes soma <strong>3.008h</strong> em optativas listadas e o regulamento aponta <strong>3.004h</strong> como carga horária mínima total — valide essa diferença com a coordenação do curso.
-      </div>
-      <span id="lastSavedLabel" style="font-size:0.78rem; color:var(--slate-600);">Salvo automaticamente no navegador</span>
-    </div>
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-    <!-- ABA 1: PAINEL -->
-    <section id="tab-painel" class="tab-panel active">
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Disciplinas Concluídas</div>
-          <div class="kpi-value" id="kpiDiscDone">0 / 74</div>
-          <div class="kpi-sub" id="kpiDiscPct">0% da grade cadastrada</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Disciplinas em Andamento</div>
-          <div class="kpi-value" id="kpiDiscDoing">0</div>
-          <div class="kpi-sub">Componentes cursando atualmente</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Tarefas Pendentes</div>
-          <div class="kpi-value" id="kpiTasksPending">0</div>
-          <div class="kpi-sub" id="kpiTasksDone">0 concluídas no planejamento</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Eventos Registrados</div>
-          <div class="kpi-value" id="kpiEventsCount">0</div>
-          <div class="kpi-sub" id="kpiEventsHours">0h em atividades/eventos</div>
-        </div>
-      </div>
+    <!-- ==================== ABA 1: VISÃO GERAL (PAINEL) ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-6">
 
-      <!-- Resumo de Creditação e Integralização (AC & Extensão) -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Creditação e Integralização — Atividades Complementares & Extensão</div>
-            <div class="card-subtitle">Acompanhamento das solicitações submetidas (deferidas/aprovadas) frente às horas exigidas para integralização única no Histórico Escolar</div>
-          </div>
-          <button class="btn btn-secondary" onclick="switchTab('horas')">Gerenciar Solicitações</button>
-        </div>
-
-        <div class="kpi-grid" style="margin-bottom:14px;">
-          <div class="kpi-card">
-            <div class="kpi-label">AC Aprovadas (Deferidas)</div>
-            <div class="kpi-value" id="painelAcAprovadas">0h</div>
-            <div class="kpi-sub" id="painelAcMetaSub">Meta: 64h • Falta: 64h</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Extensão Aprovada (Deferida)</div>
-            <div class="kpi-value" id="painelExtAprovadas">0h</div>
-            <div class="kpi-sub" id="painelExtMetaSub">Meta: 300h • Falta: 300h</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Total Deferido (AC + Extensão)</div>
-            <div class="kpi-value" id="painelTotalDeferido">0h</div>
-            <div class="kpi-sub" id="painelTotalSolicitadoSub">Solicitado: 0h</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Status de Integralização</div>
-            <div class="kpi-value" id="painelElegivelIntegral" style="font-size:1.15rem; padding-top:6px;">Aguardando horas</div>
-            <div class="kpi-sub" id="painelElegivelDetalhe">Deferidas ≥ Pendentes para integralizar</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Controle de Carga Horária por Categoria</div>
-            <div class="card-subtitle">Comparativo entre horas exigidas, horas realizadas/aprovadas, saldo restante e percentual concluído</div>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Categoria</th>
-                <th>Exigido</th>
-                <th>Realizado</th>
-                <th>Falta</th>
-                <th>% Concluído</th>
-                <th style="min-width:160px;">Barra de Progresso</th>
-                <th>Como acompanhar</th>
-              </tr>
-            </thead>
-            <tbody id="workloadTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Carga Horária: Exigido vs. Realizado</div>
-              <div class="card-subtitle">Distribuição em horas por categoria acadêmica</div>
+      <!-- 4 Cards KPI no Topo -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- KPI 1: Progresso Geral -->
+        <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-blue-900 p-5 shadow-xs hover:shadow-md transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Progresso Geral</span>
+            <div class="w-9 h-9 rounded-xl bg-blue-900/10 text-blue-900 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+              </svg>
             </div>
           </div>
-          <div class="chart-box">
-            <canvas id="workloadChart"></canvas>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-total-pct" class="text-3xl font-extrabold text-slate-900">0,0%</span>
+            <span id="kpi-total-hours" class="text-xs font-semibold text-slate-500">0h / 3.004h</span>
           </div>
+          <div class="w-full bg-slate-100 rounded-full h-2.5 mt-4 overflow-hidden border border-slate-200/70">
+            <div id="kpi-total-bar" class="bg-blue-900 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="kpi-total-remaining" class="text-xs text-slate-500 mt-2">Faltam 3.004h para integralização</p>
         </div>
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Status das Disciplinas</div>
-              <div class="card-subtitle">Panorama das 74 disciplinas da estrutura curricular</div>
+
+        <!-- KPI 2: Disciplinas Concluídas -->
+        <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-blue-600 p-5 shadow-xs hover:shadow-md transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Disciplinas Concluídas</span>
+            <div class="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
             </div>
           </div>
-          <div class="chart-box">
-            <canvas id="disciplinesChart"></canvas>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-completed-count" class="text-3xl font-extrabold text-slate-900">0</span>
+            <span id="kpi-completed-sub" class="text-xs font-semibold text-slate-500">0/27 obrig. • 0 optativas</span>
           </div>
+          <div class="w-full bg-slate-100 rounded-full h-2.5 mt-4 overflow-hidden border border-slate-200/70">
+            <div id="kpi-completed-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="kpi-completed-hours" class="text-xs text-slate-500 mt-2">0h integralizadas em disciplinas</p>
+        </div>
+
+        <!-- KPI 3: Disciplinas em Andamento -->
+        <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-sky-600 p-5 shadow-xs hover:shadow-md transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Em Andamento</span>
+            <div class="w-9 h-9 rounded-xl bg-sky-600/10 text-sky-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-inprogress-count" class="text-3xl font-extrabold text-slate-900">0</span>
+            <span id="kpi-inprogress-hours" class="text-xs font-semibold text-slate-500">0h matriculadas</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-2.5 mt-4 overflow-hidden border border-slate-200/70">
+            <div id="kpi-inprogress-bar" class="bg-sky-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Componentes ativos no semestre atual</p>
+        </div>
+
+        <!-- KPI 4: Pendências & Etapas TCC -->
+        <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-slate-600 p-5 shadow-xs hover:shadow-md transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Pendências & TCC</span>
+            <div class="w-9 h-9 rounded-xl bg-slate-600/10 text-slate-700 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2.25 2.25 0 012 2" />
+              </svg>
+            </div>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-tcc-steps" class="text-3xl font-extrabold text-slate-900">0/10</span>
+            <span id="kpi-pending-tasks" class="text-xs font-semibold text-slate-500">0 tarefas abertas</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-2.5 mt-4 overflow-hidden border border-slate-200/70">
+            <div id="kpi-tcc-bar" class="bg-slate-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="kpi-tcc-sub" class="text-xs text-slate-500 mt-2">Etapas do TCC concluídas</p>
+        </div>
+      </div>
+
+      <!-- Gráficos Interativos (Barras por Semestre + Donut por Categoria) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Gráfico de Barras Empilhadas: Progresso por Semestre -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Progresso por Semestre e Optativas</h2>
+              <p class="text-xs text-slate-500">Distribuição da carga horária (Concluída, Em Andamento e Não Iniciada)</p>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+              Unidade: Horas (h)
+            </span>
+          </div>
+          <div class="relative flex-1 min-h-[290px] w-full">
+            <canvas id="semesterChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfico de Rosca (Donut): Carga Horária Realizada vs Exigida por Categoria -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Composição da Matriz (3.008h)</h2>
+              <p class="text-xs text-slate-500">Proporção exigida por componente curricular</p>
+            </div>
+            <span id="donut-realized-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-900 border border-blue-200">
+              0h realizadas
+            </span>
+          </div>
+          <div class="relative flex-1 min-h-[250px] w-full flex items-center justify-center">
+            <canvas id="categoryDonutChart"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+            <div class="flex justify-between"><span>Obrigatórias:</span><strong id="cat-obrig-text" class="text-slate-900">0 / 1.472h</strong></div>
+            <div class="flex justify-between"><span>Optativas:</span><strong id="cat-opt-text" class="text-slate-900">0 / 960h</strong></div>
+            <div class="flex justify-between"><span>Extensão:</span><strong id="cat-ext-text" class="text-slate-900">0 / 300h</strong></div>
+            <div class="flex justify-between"><span>TCC:</span><strong id="cat-tcc-text" class="text-slate-900">0 / 128h</strong></div>
+            <div class="flex justify-between"><span>Estágio:</span><strong id="cat-est-text" class="text-slate-900">0 / 80h</strong></div>
+            <div class="flex justify-between"><span>Ativ. Compl.:</span><strong id="cat-comp-text" class="text-slate-900">0 / 64h</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Painel de Controle de Carga Horária Específica -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Controle de Carga Horária Específica</h2>
+            <p class="text-xs text-slate-500">Acompanhamento consolidado das atividades obrigatórias não-disciplinares (certificados + matriz)</p>
+          </div>
+          <button onclick="switchTab('certificates')" class="text-xs font-semibold text-blue-700 hover:text-blue-900 underline underline-offset-4 cursor-pointer self-start sm:self-auto">
+            Gerenciar certificados e registros →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Atividades Complementares (64h) -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-slate-700">Ativ. Complementares</span>
+              <span id="spec-comp-pct" class="text-xs font-extrabold text-blue-900">0%</span>
+            </div>
+            <div class="text-lg font-extrabold text-slate-900 mb-2">
+              <span id="spec-comp-val">0</span><span class="text-xs font-medium text-slate-500">h / 64h</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div id="spec-comp-bar" class="bg-blue-900 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">Cód. ADM0001 • Eventos, cursos e monitoria</p>
+          </div>
+
+          <!-- Extensão (300h) -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-slate-700">Curricularização Extensão</span>
+              <span id="spec-ext-pct" class="text-xs font-extrabold text-blue-600">0%</span>
+            </div>
+            <div class="text-lg font-extrabold text-slate-900 mb-2">
+              <span id="spec-ext-val">0</span><span class="text-xs font-medium text-slate-500">h / 300h</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div id="spec-ext-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">Cód. EXT0097 • Projetos e ações extensionistas</p>
+          </div>
+
+          <!-- Estágio Supervisionado (80h) -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-slate-700">Estágio Supervisionado</span>
+              <span id="spec-est-pct" class="text-xs font-extrabold text-sky-600">0%</span>
+            </div>
+            <div class="text-lg font-extrabold text-slate-900 mb-2">
+              <span id="spec-est-val">0</span><span class="text-xs font-medium text-slate-500">h / 80h</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div id="spec-est-bar" class="bg-sky-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">Cód. ED0396 • 6º Semestre (Meta mínima 80h)</p>
+          </div>
+
+          <!-- TCC (128h) -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-slate-700">Trabalho de Conclusão (TCC)</span>
+              <span id="spec-tcc-pct" class="text-xs font-extrabold text-slate-700">0%</span>
+            </div>
+            <div class="text-lg font-extrabold text-slate-900 mb-2">
+              <span id="spec-tcc-val">0</span><span class="text-xs font-medium text-slate-500">h / 128h</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div id="spec-tcc-bar" class="bg-slate-700 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">Cód. ED0211 • 8º Semestre (Monografia/Artigo)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aviso Informativo Discreto -->
+      <div class="bg-slate-200/70 border border-slate-300 rounded-2xl p-4 flex items-start gap-3.5 text-slate-700">
+        <div class="w-8 h-8 rounded-lg bg-blue-900/10 text-blue-900 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+          </svg>
+        </div>
+        <div class="text-xs leading-relaxed">
+          <strong class="font-bold text-slate-900">Nota Técnica sobre a Matriz Curricular (UFC):</strong>
+          O Projeto Pedagógico do Curso (PPC) estabelece <strong>3.004h</strong> como carga horária mínima total para integralização, enquanto a soma detalhada do quadro de componentes totaliza <strong>3.008h</strong> (1.472h obrigatórias + 960h optativas + 300h extensão + 128h TCC + 80h estágio + 64h atividades complementares + 4h de ajuste de arredondamento institucional). Os indicadores percentuais utilizam 3.004h como base oficial de integralização.
         </div>
       </div>
     </section>
 
-    <!-- ABA 2: DISCIPLINAS -->
-    <section id="tab-disciplinas" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
+    <!-- ==================== ABA 2: MAPA DE DISCIPLINAS ==================== -->
+    <section id="tab-subjects" class="tab-panel hidden space-y-6">
+      <!-- Filtros e Busca -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
-            <div class="card-title">Mapa de Disciplinas (74 Componentes)</div>
-            <div class="card-subtitle">Atualize status, período cursado, nota/menção e observações. Os totais do painel são recalculados na hora.</div>
+            <h2 class="text-lg font-bold text-slate-900">Mapa Curricular de Disciplinas</h2>
+            <p class="text-xs text-slate-500">Altere o status, período cursado ou nota diretamente na tabela. Todas as alterações atualizam o painel automaticamente.</p>
           </div>
-          <div id="discSummaryBadge" class="pill pill-todo">0 / 74 concluídas</div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="subjects-filtered-badge" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-900 font-bold border border-blue-200">
+              Exibindo 74 de 74 disciplinas
+            </span>
+          </div>
         </div>
 
-        <div class="filters-bar">
-          <input type="text" id="discSearch" class="search-input" placeholder="Buscar por código ou nome da disciplina..." oninput="renderDisciplinas()" />
-          <select id="discSemesterFilter" onchange="renderDisciplinas()">
-            <option value="">Todos os semestres / grupos</option>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Busca -->
+          <div class="relative">
+            <input id="filter-search" type="text" placeholder="Buscar código ou disciplina..." class="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-slate-800 placeholder-slate-400" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </div>
+
+          <!-- Filtro Semestre -->
+          <select id="filter-semester" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800 font-medium">
+            <option value="Todos">Semestre: Todos</option>
             <option value="1º Semestre">1º Semestre</option>
             <option value="2º Semestre">2º Semestre</option>
             <option value="3º Semestre">3º Semestre</option>
@@ -756,560 +470,344 @@
             <option value="8º Semestre">8º Semestre</option>
             <option value="Optativas">Optativas</option>
           </select>
-          <select id="discTypeFilter" onchange="renderDisciplinas()">
-            <option value="">Todos os tipos</option>
+
+          <!-- Filtro Tipo -->
+          <select id="filter-type" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800 font-medium">
+            <option value="Todas">Tipo: Todas</option>
             <option value="Obrigatória">Obrigatória</option>
             <option value="Optativa">Optativa</option>
           </select>
-          <select id="discStatusFilter" onchange="renderDisciplinas()">
-            <option value="">Todos os status</option>
+
+          <!-- Filtro Status -->
+          <select id="filter-status" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800 font-medium">
+            <option value="Todos">Status: Todos</option>
+            <option value="Concluída">Concluída</option>
+            <option value="Em andamento">Em andamento</option>
             <option value="Não iniciada">Não iniciada</option>
-            <option value="Em andamento">Em andamento</option>
-            <option value="Concluída">Concluída</option>
           </select>
         </div>
+      </div>
 
-        <div class="table-wrap">
-          <table>
+      <!-- Tabela Interativa -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
             <thead>
-              <tr>
-                <th>Código</th>
-                <th>Disciplina</th>
-                <th>Semestre sugerido</th>
-                <th>Tipo</th>
-                <th>CH</th>
-                <th>Status</th>
-                <th>Período cursado</th>
-                <th>Nota/menção</th>
-                <th>Observações</th>
+              <tr class="bg-slate-900 text-slate-100 text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-bold">Código</th>
+                <th class="py-3.5 px-4 font-bold">Componente Curricular</th>
+                <th class="py-3.5 px-4 font-bold">Semestre</th>
+                <th class="py-3.5 px-4 font-bold">Tipo</th>
+                <th class="py-3.5 px-4 font-bold text-center">CH</th>
+                <th class="py-3.5 px-4 font-bold">Status</th>
+                <th class="py-3.5 px-4 font-bold">Período</th>
+                <th class="py-3.5 px-4 font-bold">Nota / Menção</th>
               </tr>
             </thead>
-            <tbody id="disciplinesTableBody"></tbody>
+            <tbody id="subjects-table-body" class="divide-y divide-slate-200 text-sm">
+              <!-- Preenchido via JS -->
+            </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ABA 3: HORAS E CERTIFICADOS / CREDITAÇÃO -->
-    <section id="tab-horas" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
+    <!-- ==================== ABA 3: CARGA HORÁRIA & CERTIFICADOS ==================== -->
+    <section id="tab-certificates" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Formulário Rápido -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs self-start">
+          <h2 class="text-lg font-bold text-slate-900 mb-1">Registrar Certificado / Atividade</h2>
+          <p class="text-xs text-slate-500 mb-5">Adicione horas validadas ou em análise para complementar sua carga horária no painel.</p>
+
+          <form id="cert-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Categoria Curricular</label>
+              <select id="cert-category" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800">
+                <option value="Atividades complementares">Atividades Complementares (Meta: 64h)</option>
+                <option value="Extensão">Extensão Universitária (Meta: 300h)</option>
+                <option value="Estágio supervisionado">Estágio Supervisionado (Meta: 80h)</option>
+                <option value="TCC">Trabalho de Conclusão de Curso - TCC (Meta: 128h)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Título da Atividade / Certificado</label>
+              <input id="cert-title" type="text" required placeholder="Ex: Encontros Universitários UFC 2025" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Carga Horária (h)</label>
+                <input id="cert-hours" type="number" min="1" max="500" required placeholder="Ex: 16" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Status de Validação</label>
+                <select id="cert-status" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800">
+                  <option value="Validado">Validado (Computar)</option>
+                  <option value="Em análise">Em análise</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Instituição / Órgão Emissor</label>
+              <input id="cert-institution" type="text" required placeholder="Ex: FEAAC / UFC" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800" />
+            </div>
+
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-blue-900 hover:bg-blue-800 transition shadow-sm cursor-pointer">
+              + Adicionar Registro de Carga Horária
+            </button>
+          </form>
+        </div>
+
+        <!-- Lista de Certificados e Resumo -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Certificados e Atividades Registradas</h2>
+                <p class="text-xs text-slate-500">Somente itens com status "Validado" são somados às barras de progresso.</p>
+              </div>
+              <span id="cert-total-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                0h validadas
+              </span>
+            </div>
+
+            <div id="cert-list" class="space-y-3">
+              <!-- Preenchido via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: ACOMPANHAMENTO TCC ==================== -->
+    <section id="tab-tcc" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-200">
           <div>
-            <div class="card-title">Solicitações de Creditação e Integralização</div>
-            <div class="card-subtitle">Registre solicitações com Nº de Solicitação, Tipo de Atividade, Forma de Participação, Tipo de Aproveitamento, Horas Solicitadas/Aprovadas e Status</div>
+            <h2 class="text-lg font-bold text-slate-900">Cronograma e Etapas do TCC (ED0211 • 128h)</h2>
+            <p class="text-xs text-slate-500">Acompanhe as 10 etapas metodológicas da planilha acadêmica, prazos e horas dedicadas.</p>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <span id="horasTotalBadge" class="pill pill-done">0h aprovadas (Deferidas)</span>
-            <span id="horasSolicitadasBadge" class="pill pill-doing">0h solicitadas</span>
+          <div class="flex items-center gap-4 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
+            <div>
+              <div class="text-[11px] font-bold uppercase text-slate-500">Etapas Concluídas</div>
+              <div id="tcc-header-progress" class="text-lg font-extrabold text-blue-900">0 / 10 (0%)</div>
+            </div>
+            <div class="h-8 w-px bg-slate-300"></div>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-slate-500">Horas Acumuladas</div>
+              <div id="tcc-header-hours" class="text-lg font-extrabold text-slate-800">0h / 128h</div>
+            </div>
           </div>
         </div>
 
-        <div class="rule-box" style="margin-bottom:16px;">
-          <strong>Regras de Integralização:</strong>
-          <ul>
-            <li><strong>Integralização</strong> é o processo de registro na carga horária total deferida no <strong>Histórico Escolar</strong>.</li>
-            <li>A Integralização das solicitações de aproveitamento poderá ser realizada <strong>uma única vez</strong>.</li>
-            <li>Para que seja possível realizar a integralização, as <strong>Horas em Solicitações Deferidas</strong> das categorias de aproveitamento <strong>EXTENSÃO</strong> e <strong>ATIVIDADE COMPLEMENTAR</strong> devem ser maiores ou iguais às <strong>Horas Pendentes</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-field">
-            <label>Nº Solicitação</label>
-            <input type="text" id="solNum" placeholder="Ex: 260570" />
-          </div>
-          <div class="form-field">
-            <label>Data</label>
-            <input type="date" id="solDate" />
-          </div>
-          <div class="form-field">
-            <label>Título da Atividade</label>
-            <input type="text" id="solTitle" placeholder="Ex: Pesquisa Institucional" />
-          </div>
-          <div class="form-field">
-            <label>Tipo de Atividade</label>
-            <input type="text" id="solTipoAtividade" placeholder="Ex: EVENTO DE EXTENSÃO UNIVERSITÁRIA" />
-          </div>
-          <div class="form-field">
-            <label>Forma de Participação</label>
-            <input type="text" id="solParticipacao" placeholder="Ex: PÚBLICO ATENDIDO/ ESPECTADOR" />
-          </div>
-          <div class="form-field">
-            <label>Tipo de Aproveitamento</label>
-            <select id="solCategory">
-              <option value="Atividade complementar">Atividade complementar</option>
-              <option value="Extensão">Extensão</option>
-              <option value="Estágio supervisionado">Estágio supervisionado</option>
-              <option value="TCC">TCC</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>Horas Solicitadas</label>
-            <input type="number" id="solHoursReq" min="0" step="0.5" placeholder="Ex: 10" />
-          </div>
-          <div class="form-field">
-            <label>Horas Aprovadas</label>
-            <input type="number" id="solHoursApp" min="0" step="0.5" placeholder="Ex: 10" />
-          </div>
-          <div class="form-field">
-            <label>Status da Solicitação</label>
-            <select id="solStatus">
-              <option value="Deferida">Deferida</option>
-              <option value="Em análise">Em análise</option>
-              <option value="Indeferida">Indeferida</option>
-              <option value="Integralizada">Integralizada</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>Instituição / Comprovante</label>
-            <input type="text" id="solOrgCert" placeholder="Ex: UFC • link ou código" />
-          </div>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-          <div style="font-size:0.8rem; color:var(--text-muted);">
-            * Apenas horas com status <strong>Deferida</strong> ou <strong>Integralizada</strong> contam como aprovadas para integralização e carga horária realizada.
-          </div>
-          <button class="btn btn-primary" onclick="addHourRecord()">+ Adicionar Solicitação</button>
-        </div>
-
-        <div class="table-wrap">
-          <table>
+        <div class="overflow-x-auto mt-5">
+          <table class="w-full text-left border-collapse">
             <thead>
-              <tr>
-                <th>Nº Solicitação / Data</th>
-                <th>Solicitação (Título, Tipo, Participação, Aproveitamento)</th>
-                <th>Horas (Solic. / Aprov.)</th>
-                <th>Status</th>
-                <th>Comprovante / Obs.</th>
-                <th>Ação</th>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4 font-bold w-12">#</th>
+                <th class="py-3 px-4 font-bold">Etapa do Trabalho de Conclusão</th>
+                <th class="py-3 px-4 font-bold">Status</th>
+                <th class="py-3 px-4 font-bold">Prazo Previsto</th>
+                <th class="py-3 px-4 font-bold w-32">Horas Realizadas</th>
               </tr>
             </thead>
-            <tbody id="hoursTableBody"></tbody>
+            <tbody id="tcc-table-body" class="divide-y divide-slate-200 text-sm">
+              <!-- Preenchido via JS -->
+            </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ABA 4: TCC -->
-    <section id="tab-tcc" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Acompanhamento do TCC</div>
-            <div class="card-subtitle">Organize etapas, prazos, orientações e horas realizadas (quando o tipo for "Horas realizadas", as horas somam no Painel)</div>
+    <!-- ==================== ABA 5: PLANEJAMENTO & EVENTOS ==================== -->
+    <section id="tab-planning" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Coluna 1: Lista de Tarefas / Ações -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Tarefas & Ações Acadêmicas</h2>
+              <p class="text-xs text-slate-500">Organize matrículas, entregas, solicitações de aproveitamento e metas.</p>
+            </div>
+            <span id="tasks-count-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-900 border border-blue-200">
+              0 pendentes
+            </span>
           </div>
-          <span id="tccHoursBadge" class="pill pill-done">0h registradas no TCC</span>
+
+          <form id="task-form" class="flex flex-col sm:flex-row gap-2 mb-5">
+            <input id="task-title" type="text" required placeholder="Nova tarefa acadêmica..." class="flex-1 px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800" />
+            <select id="task-priority" class="px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800 font-medium">
+              <option value="Alta">Prioridade: Alta</option>
+              <option value="Média" selected>Prioridade: Média</option>
+              <option value="Baixa">Prioridade: Baixa</option>
+            </select>
+            <button type="submit" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-blue-900 hover:bg-blue-800 transition cursor-pointer">
+              Adicionar
+            </button>
+          </form>
+
+          <div id="tasks-list" class="space-y-2.5 flex-1">
+            <!-- Preenchido via JS -->
+          </div>
         </div>
 
-        <div class="form-grid">
-          <div class="form-field">
-            <label>Etapa / Atividade</label>
-            <input type="text" id="tccStage" placeholder="Ex: Banca de qualificação" />
+        <!-- Coluna 2: Eventos e Oportunidades Acadêmicas -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Eventos & Oportunidades</h2>
+              <p class="text-xs text-slate-500">Congressos, editais de monitoria, extensão, empresas juniores e estágios.</p>
+            </div>
+            <span id="events-count-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+              0 registros
+            </span>
           </div>
-          <div class="form-field">
-            <label>Tipo de registro</label>
-            <select id="tccType">
-              <option value="Etapa">Etapa</option>
-              <option value="Horas realizadas">Horas realizadas</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>Horas</label>
-            <input type="number" id="tccHours" min="0" step="0.5" placeholder="0" />
-          </div>
-          <div class="form-field">
-            <label>Status</label>
-            <select id="tccStatus">
-              <option value="Não iniciada">Não iniciada</option>
-              <option value="Em andamento">Em andamento</option>
-              <option value="Concluída">Concluída</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>Prazo</label>
-            <input type="date" id="tccDeadline" />
-          </div>
-          <div class="form-field">
-            <label>Orientador(a) / Contato</label>
-            <input type="text" id="tccAdvisor" placeholder="Nome ou e-mail" />
-          </div>
-        </div>
-        <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
-          <button class="btn btn-primary" onclick="addTccRow()">+ Adicionar Etapa / Registro</button>
-        </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Etapa / atividade</th>
-                <th>Tipo de registro</th>
-                <th>Horas</th>
-                <th>Status</th>
-                <th>Prazo</th>
-                <th>Data conclusão</th>
-                <th>Orientador(a) / contato</th>
-                <th>Notas e próximos passos</th>
-                <th>Ação</th>
-              </tr>
-            </thead>
-            <tbody id="tccTableBody"></tbody>
-          </table>
+          <form id="event-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-5">
+            <input id="event-title" type="text" required placeholder="Nome do evento ou oportunidade..." class="sm:col-span-6 px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800" />
+            <input id="event-date" type="date" required class="sm:col-span-4 px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800" />
+            <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-xl text-sm font-bold text-white bg-slate-800 hover:bg-slate-700 transition cursor-pointer">
+              Salvar
+            </button>
+            <input id="event-notes" type="text" placeholder="Categoria / Observação (ex: Extensão, Bolsa PIBIC, FEAAC)..." class="sm:col-span-12 px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-700" />
+          </form>
+
+          <div id="events-list" class="space-y-3 flex-1">
+            <!-- Preenchido via JS -->
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ABA 5: EVENTOS E OPORTUNIDADES -->
-    <section id="tab-eventos" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Eventos e Oportunidades</div>
-            <div class="card-subtitle">Palestras, congressos, semanas acadêmicas, cursos, pesquisa, extensão, monitoria, voluntariado e vagas</div>
-          </div>
-          <span id="eventsCountBadge" class="pill pill-done">0 registros</span>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-field">
-            <label>Data</label>
-            <input type="date" id="evDate" />
-          </div>
-          <div class="form-field">
-            <label>Tipo</label>
-            <select id="evType">
-              <option value="Palestra / Webinar">Palestra / Webinar</option>
-              <option value="Congresso / Semana Acadêmica">Congresso / Semana Acadêmica</option>
-              <option value="Curso / Workshop">Curso / Workshop</option>
-              <option value="Projeto / Extensão">Projeto / Extensão</option>
-              <option value="Pesquisa / Iniciação Científica">Pesquisa / Iniciação Científica</option>
-              <option value="Monitoria / Voluntariado">Monitoria / Voluntariado</option>
-              <option value="Estágio / Oportunidade">Estágio / Oportunidade</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>Nome do evento / oportunidade</label>
-            <input type="text" id="evName" placeholder="Ex: Seminário de Finanças Públicas" />
-          </div>
-          <div class="form-field">
-            <label>Organização</label>
-            <input type="text" id="evOrg" placeholder="Ex: FEAAC / UFC" />
-          </div>
-          <div class="form-field">
-            <label>Formato</label>
-            <select id="evFormat">
-              <option value="Presencial">Presencial</option>
-              <option value="Online">Online</option>
-              <option value="Híbrido">Híbrido</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>Participação / resultado</label>
-            <input type="text" id="evResult" placeholder="Ex: Ouvinte, Certificado, Aprovado" />
-          </div>
-          <div class="form-field">
-            <label>Horas (se aplicável)</label>
-            <input type="number" id="evHours" min="0" step="0.5" placeholder="0" />
-          </div>
-          <div class="form-field">
-            <label>Certificado / link</label>
-            <input type="text" id="evLink" placeholder="URL ou código" />
-          </div>
-        </div>
-        <div class="form-field" style="margin-bottom:14px;">
-          <label>Ideias e contatos</label>
-          <input type="text" id="evNotes" placeholder="Anotações, contatos relevantes ou insights..." />
-        </div>
-        <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
-          <button class="btn btn-primary" onclick="addEventRow()">+ Registrar Evento / Oportunidade</button>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Data</th>
-                <th>Tipo</th>
-                <th>Nome do evento / oportunidade</th>
-                <th>Organização</th>
-                <th>Formato</th>
-                <th>Participação / resultado</th>
-                <th>Horas</th>
-                <th>Certificado / link</th>
-                <th>Ideias e contatos</th>
-                <th>Ação</th>
-              </tr>
-            </thead>
-            <tbody id="eventsTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABA 6: PLANEJAMENTO -->
-    <section id="tab-planejamento" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Planejamento e Lista de Ações</div>
-            <div class="card-subtitle">Centralize tarefas da faculdade, documentos, inscrições, prazos, leituras e objetivos pessoais</div>
-          </div>
-          <span id="tasksSummaryBadge" class="pill pill-doing">0 pendentes</span>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-field">
-            <label>Tarefa</label>
-            <input type="text" id="taskTitle" placeholder="Ex: Solicitar creditação de horas no SIGAA" />
-          </div>
-          <div class="form-field">
-            <label>Área</label>
-            <input type="text" id="taskArea" placeholder="Ex: Atividades Complementares, TCC, Estágio" />
-          </div>
-          <div class="form-field">
-            <label>Prioridade</label>
-            <select id="taskPriority">
-              <option value="Alta">Alta</option>
-              <option value="Média" selected>Média</option>
-              <option value="Baixa">Baixa</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>Prazo</label>
-            <input type="date" id="taskDue" />
-          </div>
-          <div class="form-field">
-            <label>Status</label>
-            <select id="taskStatus">
-              <option value="Pendente">Pendente</option>
-              <option value="Em andamento">Em andamento</option>
-              <option value="Concluída">Concluída</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>Próxima ação</label>
-            <input type="text" id="taskNext" placeholder="Próximo passo concreto" />
-          </div>
-        </div>
-        <div class="form-field" style="margin-bottom:14px;">
-          <label>Observações</label>
-          <input type="text" id="taskNotes" placeholder="Detalhes adicionais..." />
-        </div>
-        <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
-          <button class="btn btn-primary" onclick="addTaskRow()">+ Adicionar Tarefa</button>
-        </div>
-
-        <div class="filters-bar">
-          <input type="text" id="taskSearch" class="search-input" placeholder="Filtrar tarefas por nome, área ou próxima ação..." oninput="renderTasks()" />
-          <select id="taskStatusFilter" onchange="renderTasks()">
-            <option value="">Todos os status</option>
-            <option value="Pendente">Pendente</option>
-            <option value="Em andamento">Em andamento</option>
-            <option value="Concluída">Concluída</option>
-          </select>
-          <select id="taskPriorityFilter" onchange="renderTasks()">
-            <option value="">Todas as prioridades</option>
-            <option value="Alta">Alta</option>
-            <option value="Média">Média</option>
-            <option value="Baixa">Baixa</option>
-          </select>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Tarefa</th>
-                <th>Área</th>
-                <th>Prioridade</th>
-                <th>Prazo</th>
-                <th>Status</th>
-                <th>Próxima ação</th>
-                <th>Data conclusão</th>
-                <th>Observações</th>
-                <th>Ação</th>
-              </tr>
-            </thead>
-            <tbody id="tasksTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABA 7: LEIA-ME -->
-    <section id="tab-leia-me" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Como Usar Este Controle</div>
-            <div class="card-subtitle">Guia rápido para manter seu acompanhamento acadêmico atualizado</div>
-          </div>
-        </div>
-
-        <div class="guide-item">
-          <strong>1. Painel</strong>
-          Acompanhe disciplinas concluídas, tarefas pendentes, solicitações de creditação/integralização e horas registradas. Os indicadores e gráficos são calculados automaticamente.
-        </div>
-        <div class="guide-item">
-          <strong>2. Disciplinas</strong>
-          A estrutura curricular do curso de Administração (UFC) já está carregada. Atualize o status de cada componente e preencha período cursado, nota/menção e observações.
-        </div>
-        <div class="guide-item">
-          <strong>3. Horas e Certificados (Creditação e Integralização)</strong>
-          Registre suas solicitações de creditação com número, data, título, tipo de atividade, forma de participação, tipo de aproveitamento (Atividade complementar, Extensão, Estágio supervisionado, TCC), horas solicitadas/aprovadas e status (Deferida, Em análise, Indeferida, Integralizada).
-        </div>
-        <div class="guide-item">
-          <strong>4. TCC</strong>
-          Use as etapas sugeridas como ponto de partida e ajuste conforme regulamento e orientação. Para somar horas ao painel, selecione "Horas realizadas" e informe as horas.
-        </div>
-        <div class="guide-item">
-          <strong>5. Eventos e Oportunidades</strong>
-          Anote palestras, congressos, semanas acadêmicas, cursos, pesquisa, extensão, monitoria, voluntariado e oportunidades.
-        </div>
-        <div class="guide-item">
-          <strong>6. Planejamento</strong>
-          Transforme pendências em tarefas com prioridade, prazo e próxima ação. Ao marcar como "Concluída", a data de conclusão é preenchida automaticamente.
-        </div>
-        <div class="guide-item">
-          <strong>Importante — Carga Horária e Documentação Oficial</strong>
-          O arquivo de origem informa 3.004h como carga horária mínima total e o quadro de componentes apresenta 3.008h; confirme essa divergência com a coordenação. Este painel não substitui o histórico escolar oficial, o regulamento de extensão ou as regras de integralização/aproveitamento.
-        </div>
-      </div>
-    </section>
   </main>
 
-  <div id="toast" class="toast"></div>
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Controle de Progresso Acadêmico • Bacharelado em Administração (UFC)</span>
+      <span>Salvamento automático ativo no navegador (localStorage)</span>
+    </div>
+  </footer>
 
+  <!-- Script Principal -->
   <script>
-    const STORAGE_KEY = "ufc_adm_progresso_v1";
-
-    const WORKLOAD_RULES = [
-      { category: "Atividades complementares", required: 64, guide: "Soma solicitações deferidas/integralizadas de Atividade complementar." },
-      { category: "Extensão", required: 300, guide: "Soma solicitações deferidas/integralizadas de Extensão e eventos/projetos." },
-      { category: "Estágio supervisionado", required: 80, guide: "Soma horas de Estágio supervisionado ou disciplina ED0396 concluída (80h)." },
-      { category: "TCC", required: 128, guide: "Soma registros de 'Horas realizadas' no TCC ou disciplina ED0211 concluída (128h)." }
+    // ==================== DADOS ORIGINAIS DA PLANILHA ====================
+    const INITIAL_SUBJECTS = [
+      {"c": "ED0103", "n": "TEORIA GERAL DA ADMINISTRAÇÃO", "s": "1º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0105", "n": "INSTITUIÇÕES DE DIREITO", "s": "1º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0290", "n": "MATEMÁTICA APLICADA À ADMINISTRAÇÃO", "s": "1º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0389", "n": "MÉTODOS E TÉCNICAS DE PESQUISA EM ADMINISTRAÇÃO", "s": "1º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0390", "n": "PSICOLOGIA ORGANIZACIONAL E DO TRABALHO", "s": "1º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0181", "n": "ORGANIZAÇÕES: SISTEMAS, ESTRUTURAS E GESTÃO", "s": "2º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0391", "n": "DIREITO EMPRESARIAL E TRIBUTÁRIO", "s": "2º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0392", "n": "MATEMÁTICA FINANCEIRA", "s": "2º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "EE0132", "n": "ANÁLISE MICROECONÔMICA", "s": "2º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "EH0316", "n": "CONTABILIDADE GERAL", "s": "2º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0115", "n": "ADMINISTRAÇÃO MERCADOLÓGICA I", "s": "3º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0183", "n": "GESTÃO DE OPERAÇÕES I", "s": "3º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0185", "n": "FINANÇAS CORPORATIVAS I", "s": "3º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0207", "n": "GESTÃO DE PESSOAS I", "s": "3º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "EF0462", "n": "ESTATÍSTICA APLICADA A NEGOCIOS I", "s": "3º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0122", "n": "ADMINISTRAÇÃO MERCADOLÓGICA II", "s": "4º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0186", "n": "GESTÃO DE OPERAÇÕES II", "s": "4º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0187", "n": "FINANÇAS CORPORATIVAS II", "s": "4º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0208", "n": "GESTÃO DE PESSOAS II", "s": "4º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "EF0463", "n": "ESTATÍSTICA APLICADA A NEGOCIOS II", "s": "4º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0393", "n": "PERSPECTIVAS CRÍTICAS APLICADAS À ADMINISTRAÇÃO", "s": "5º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0394", "n": "ADMINISTRAÇÃO ESTRATÉGICA SUSTENTÁVEL", "s": "5º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0395", "n": "PESQUISA OPERACIONAL EM ADMINISTRAÇÃO", "s": "5º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0396", "n": "ESTÁGIO SUPERVISIONADO", "s": "6º Semestre", "t": "Obrigatória", "ch": 80, "st": "Não iniciada"},
+      {"c": "ADM0001", "n": "ATIVIDADES COMPLEMENTARES", "s": "8º Semestre", "t": "Obrigatória", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0211", "n": "TRABALHO DE CONCLUSÃO DE CURSO", "s": "8º Semestre", "t": "Obrigatória", "ch": 128, "st": "Não iniciada"},
+      {"c": "EXT0097", "n": "UNIDADE CURRICULAR ESPECIAL DE EXTENSÃO", "s": "8º Semestre", "t": "Obrigatória", "ch": 300, "st": "Não iniciada"},
+      {"c": "ED0086", "n": "ANÁLISE DE INVESTIMENTOS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0108", "n": "COMPORTAMENTO ORGANIZACIONAL", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0112", "n": "LEGISLAÇÃO TRABALHISTA E PREVIDENCIARIA", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0128", "n": "DESENVOLVIMENTO GERENCIAL", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0129", "n": "CRIAÇÃO DE NOVOS NEGOCIOS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0132", "n": "CULTURA E MUDANCA ORGANIZACIONAL", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0133", "n": "TÓPICOS AVANCADOS EM ADMINISTRAÇÃO", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0182", "n": "GESTÃO DE SISTEMAS DE INFORMAÇÃO", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0192", "n": "MARKETING E TECNOLOGIA", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0193", "n": "MARKETING E SUSTENTABILIDADE", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0195", "n": "MARKETING DE SERVIÇOS E RELACIONAMENTO", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0198", "n": "FINANÇAS INTERNACIONAIS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0199", "n": "ADMINISTRAÇÃO DE SERVIÇOS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0201", "n": "ANÁLISE MULTIVARIADA APLICADA", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0203", "n": "CULTURA E CONSUMO", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0205", "n": "GESTÃO SOCIOAMBIENTAL", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0206", "n": "GESTÃO DA INOVAÇÃO NAS ORGANIZAÇÕES", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0213", "n": "GESTÃO DA CADEIA DE SUPRIMENTOS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0214", "n": "ADMINISTRAÇÃO INTERNACIONAL", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0249", "n": "DIREITOS HUMANOS NAS EMPRESAS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0260", "n": "ORGANIZAÇÕES, ESTRATÉGIAS E SUSTENTABILIDADE", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0261", "n": "RESOLUÇÃO DE PROBLEMAS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0262", "n": "COMPORTAMENTO DO CONSUMIDOR E PESQUISA DE MARKETING", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0397", "n": "ELABORAÇÃO DE PROJETO DE TRABALHO ACADÊMICO", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0398", "n": "EDUCAÇÃO EM DIREITOS HUMANOS E CIDADANIA", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0399", "n": "GESTÃO DO CONHECIMENTO E APRENDIZAGEM ORGANIZACIONAL", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0413", "n": "MARKETING DIGITAL", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0414", "n": "GESTÃO DA DIVERSIDADE", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0415", "n": "TÓPICOS AVANÇADOS DE GESTÃO DE PESSOAS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0416", "n": "SISTEMAS INTEGRADOS DE GESTÃO DA QUALIDADE E MEIO AMBIENTE", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0417", "n": "PLANEJAMENTO, PROGRAMAÇÃO E CONTROLE DA PRODUÇÃO", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0418", "n": "OTIMIZAÇÃO DE PROCESSOS INDUSTRIAIS E DE SERVIÇOS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0419", "n": "GLOBAL TURNING POINT", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0420", "n": "GESTÃO DE PROCESSOS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0421", "n": "GESTÃO DE PROJETOS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0422", "n": "GOVERNANÇA E PLANEJAMENTO ESTRATÉGICO EM TI", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0423", "n": "INTELIGÊNCIA DE NEGÓCIOS NAS ORGANIZAÇÕES - BUSINESS INTELLIGENCE", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0424", "n": "DIREITO ADMINISTRATIVO", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0425", "n": "DIREITO CONSTITUCIONAL", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0426", "n": "MERCADO FINANCEIRO", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0427", "n": "ORÇAMENTO EMPRESARIAL", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0428", "n": "GESTÃO FINANCEIRA FAMILIAR", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0429", "n": "ELABORAÇÃO E AVALIAÇÃO FINANCEIRA DE PLANOS DE NEGÓCIO", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0430", "n": "AVALIAÇÃO DE EMPRESAS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0431", "n": "TÓPICOS EM PESQUISA OPERACIONAL", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "ED0432", "n": "GESTÃO DE POLÍTICAS PÚBLICAS E PROJETOS SOCIAIS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"},
+      {"c": "HLL0077", "n": "LÍNGUA BRASILEIRA DE SINAIS - LIBRAS", "s": "Optativas", "t": "Optativa", "ch": 64, "st": "Não iniciada"}
     ];
 
-    const INITIAL_DISCIPLINES = [
-      { code: "ED0103", name: "TEORIA GERAL DA ADMINISTRAÇÃO", sem: "1º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0105", name: "INSTITUIÇÕES DE DIREITO", sem: "1º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0290", name: "MATEMÁTICA APLICADA À ADMINISTRAÇÃO", sem: "1º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0389", name: "MÉTODOS E TÉCNICAS DE PESQUISA EM ADMINISTRAÇÃO", sem: "1º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0390", name: "PSICOLOGIA ORGANIZACIONAL E DO TRABALHO", sem: "1º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0181", name: "ORGANIZAÇÕES: SISTEMAS, ESTRUTURAS E GESTÃO", sem: "2º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0391", name: "DIREITO EMPRESARIAL E TRIBUTÁRIO", sem: "2º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0392", name: "MATEMÁTICA FINANCEIRA", sem: "2º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "EE0132", name: "ANÁLISE MICROECONÔMICA", sem: "2º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "EH0316", name: "CONTABILIDADE GERAL", sem: "2º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0115", name: "ADMINISTRAÇÃO MERCADOLÓGICA I", sem: "3º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0183", name: "GESTÃO DE OPERAÇÕES I", sem: "3º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0185", name: "FINANÇAS CORPORATIVAS I", sem: "3º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0207", name: "GESTÃO DE PESSOAS I", sem: "3º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "EF0462", name: "ESTATÍSTICA APLICADA A NEGOCIOS I", sem: "3º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0122", name: "ADMINISTRAÇÃO MERCADOLÓGICA II", sem: "4º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0186", name: "GESTÃO DE OPERAÇÕES II", sem: "4º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0187", name: "FINANÇAS CORPORATIVAS II", sem: "4º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0208", name: "GESTÃO DE PESSOAS II", sem: "4º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "EF0463", name: "ESTATÍSTICA APLICADA A NEGOCIOS II", sem: "4º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0393", name: "PERSPECTIVAS CRÍTICAS APLICADAS À ADMINISTRAÇÃO", sem: "5º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0394", name: "ADMINISTRAÇÃO ESTRATÉGICA SUSTENTÁVEL", sem: "5º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0395", name: "PESQUISA OPERACIONAL EM ADMINISTRAÇÃO", sem: "5º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0396", name: "ESTÁGIO SUPERVISIONADO", sem: "6º Semestre", type: "Obrigatória", ch: 80, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ADM0001", name: "ATIVIDADES COMPLEMENTARES", sem: "8º Semestre", type: "Obrigatória", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0211", name: "TRABALHO DE CONCLUSÃO DE CURSO", sem: "8º Semestre", type: "Obrigatória", ch: 128, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "EXT0097", name: "UNIDADE CURRICULAR ESPECIAL DE EXTENSÃO", sem: "8º Semestre", type: "Obrigatória", ch: 300, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0086", name: "ANÁLISE DE INVESTIMENTOS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0108", name: "COMPORTAMENTO ORGANIZACIONAL", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0112", name: "LEGISLAÇÃO TRABALHISTA E PREVIDENCIARIA", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0128", name: "DESENVOLVIMENTO GERENCIAL", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0129", name: "CRIAÇÃO DE NOVOS NEGOCIOS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0132", name: "CULTURA E MUDANCA ORGANIZACIONAL", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0133", name: "TÓPICOS AVANCADOS EM ADMINISTRAÇÃO", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0182", name: "GESTÃO DE SISTEMAS DE INFORMAÇÃO", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0192", name: "MARKETING E TECNOLOGIA", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0193", name: "MARKETING E SUSTENTABILIDADE", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0195", name: "MARKETING DE SERVIÇOS E RELACIONAMENTO", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0198", name: "FINANÇAS INTERNACIONAIS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0199", name: "ADMINISTRAÇÃO DE SERVIÇOS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0201", name: "ANÁLISE MULTIVARIADA APLICADA", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0203", name: "CULTURA E CONSUMO", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0205", name: "GESTÃO SOCIOAMBIENTAL", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0206", name: "GESTÃO DA INOVAÇÃO NAS ORGANIZAÇÕES", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0213", name: "GESTÃO DA CADEIA DE SUPRIMENTOS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0214", name: "ADMINISTRAÇÃO INTERNACIONAL", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0249", name: "DIREITOS HUMANOS NAS EMPRESAS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0260", name: "ORGANIZAÇÕES, ESTRATÉGIAS E SUSTENTABILIDADE", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0261", name: "RESOLUÇÃO DE PROBLEMAS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0262", name: "COMPORTAMENTO DO CONSUMIDOR E PESQUISA DE MARKETING", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0397", name: "ELABORAÇÃO DE PROJETO DE TRABALHO ACADÊMICO", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0398", name: "EDUCAÇÃO EM DIREITOS HUMANOS E CIDADANIA", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0399", name: "GESTÃO DO CONHECIMENTO E APRENDIZAGEM ORGANIZACIONAL", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0413", name: "MARKETING DIGITAL", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0414", name: "GESTÃO DA DIVERSIDADE", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0415", name: "TÓPICOS AVANÇADOS DE GESTÃO DE PESSOAS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0416", name: "SISTEMAS INTEGRADOS DE GESTÃO DA QUALIDADE E MEIO AMBIENTE", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0417", name: "PLANEJAMENTO, PROGRAMAÇÃO E CONTROLE DA PRODUÇÃO", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0418", name: "OTIMIZAÇÃO DE PROCESSOS INDUSTRIAIS E DE SERVIÇOS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0419", name: "GLOBAL TURNING POINT", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0420", name: "GESTÃO DE PROCESSOS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0421", name: "GESTÃO DE PROJETOS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0422", name: "GOVERNANÇA E PLANEJAMENTO ESTRATÉGICO EM TI", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0423", name: "INTELIGÊNCIA DE NEGÓCIOS NAS ORGANIZAÇÕES - BUSINESS INTELLIGENCE", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0424", name: "DIREITO ADMINISTRATIVO", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0425", name: "DIREITO CONSTITUCIONAL", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0426", name: "MERCADO FINANCEIRO", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0427", name: "ORÇAMENTO EMPRESARIAL", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0428", name: "GESTÃO FINANCEIRA FAMILIAR", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0429", name: "ELABORAÇÃO E AVALIAÇÃO FINANCEIRA DE PLANOS DE NEGÓCIO", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0430", name: "AVALIAÇÃO DE EMPRESAS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0431", name: "TÓPICOS EM PESQUISA OPERACIONAL", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "ED0432", name: "GESTÃO DE POLÍTICAS PÚBLICAS E PROJETOS SOCIAIS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" },
-      { code: "HLL0077", name: "LÍNGUA BRASILEIRA DE SINAIS - LIBRAS", sem: "Optativas", type: "Optativa", ch: 64, status: "Não iniciada", period: "", grade: "", notes: "" }
+    const INITIAL_TCC_STEPS = [
+      { id: 1, title: "Definir área/tema", status: "Não iniciada", deadline: "", hours: 0 },
+      { id: 2, title: "Delimitar problema de pesquisa", status: "Não iniciada", deadline: "", hours: 0 },
+      { id: 3, title: "Definir objetivo geral e específicos", status: "Não iniciada", deadline: "", hours: 0 },
+      { id: 4, title: "Pesquisar e organizar referências", status: "Não iniciada", deadline: "", hours: 0 },
+      { id: 5, title: "Construir referencial teórico", status: "Não iniciada", deadline: "", hours: 0 },
+      { id: 6, title: "Definir metodologia", status: "Não iniciada", deadline: "", hours: 0 },
+      { id: 7, title: "Elaborar projeto / capítulos", status: "Não iniciada", deadline: "", hours: 0 },
+      { id: 8, title: "Coletar e analisar dados", status: "Não iniciada", deadline: "", hours: 0 },
+      { id: 9, title: "Revisar normas e formatação", status: "Não iniciada", deadline: "", hours: 0 },
+      { id: 10, title: "Preparar apresentação e defesa", status: "Não iniciada", deadline: "", hours: 0 }
     ];
 
-    const INITIAL_TCC = [
-      { stage: "Definir área/tema", type: "Etapa", hours: 0, status: "Não iniciada", deadline: "", doneDate: "", advisor: "", notes: "" },
-      { stage: "Delimitar problema de pesquisa", type: "Etapa", hours: 0, status: "Não iniciada", deadline: "", doneDate: "", advisor: "", notes: "" },
-      { stage: "Definir objetivo geral e específicos", type: "Etapa", hours: 0, status: "Não iniciada", deadline: "", doneDate: "", advisor: "", notes: "" },
-      { stage: "Pesquisar e organizar referências", type: "Etapa", hours: 0, status: "Não iniciada", deadline: "", doneDate: "", advisor: "", notes: "" },
-      { stage: "Construir referencial teórico", type: "Etapa", hours: 0, status: "Não iniciada", deadline: "", doneDate: "", advisor: "", notes: "" },
-      { stage: "Definir metodologia", type: "Etapa", hours: 0, status: "Não iniciada", deadline: "", doneDate: "", advisor: "", notes: "" },
-      { stage: "Elaborar projeto / capítulos", type: "Etapa", hours: 0, status: "Não iniciada", deadline: "", doneDate: "", advisor: "", notes: "" },
-      { stage: "Coletar e analisar dados", type: "Etapa", hours: 0, status: "Não iniciada", deadline: "", doneDate: "", advisor: "", notes: "" },
-      { stage: "Revisar normas e formatação", type: "Etapa", hours: 0, status: "Não iniciada", deadline: "", doneDate: "", advisor: "", notes: "" },
-      { stage: "Preparar apresentação e defesa", type: "Etapa", hours: 0, status: "Não iniciada", deadline: "", doneDate: "", advisor: "", notes: "" }
-    ];
+    const STORAGE_KEY = "ufc_admin_academic_dashboard_v1";
+
+    // ==================== ESTADO DA APLICAÇÃO ====================
+    let appState = loadState();
+    let semesterChartInstance = null;
+    let categoryDonutInstance = null;
 
     function getDefaultState() {
       return {
-        disciplines: JSON.parse(JSON.stringify(INITIAL_DISCIPLINES)),
-        hours: [],
-        tcc: JSON.parse(JSON.stringify(INITIAL_TCC)),
-        events: [],
-        tasks: [],
-        updatedAt: null
-      };
-    }
-
-    function normalizeHourRecord(h) {
-      const approved = Number(h.approvedHours !== undefined ? h.approvedHours : (h.hours || 0)) || 0;
-      const requested = Number(h.requestedHours !== undefined ? h.requestedHours : approved) || 0;
-      const rawStatus = h.status || "Deferida";
-      const status = ["Deferida", "Em análise", "Indeferida", "Integralizada"].includes(rawStatus)
-        ? rawStatus
-        : (rawStatus === "Validada" ? "Deferida" : "Em análise");
-      return {
-        id: h.id || (Date.now() + Math.random()),
-        reqNumber: h.reqNumber || "",
-        date: h.date || "",
-        title: h.title || h.activity || "",
-        activityType: h.activityType || "",
-        participation: h.participation || "",
-        category: h.category || "Atividade complementar",
-        requestedHours: requested,
-        approvedHours: approved,
-        status: status,
-        orgCert: h.orgCert || [h.org, h.cert].filter(Boolean).join(" • ") || ""
+        subjects: INITIAL_SUBJECTS.map(item => ({
+          ...item,
+          period: "",
+          grade: ""
+        })),
+        certificates: [],
+        tccSteps: JSON.parse(JSON.stringify(INITIAL_TCC_STEPS)),
+        tasks: [
+          { id: 1, title: "Conferir histórico escolar no SIGAA UFC e atualizar disciplinas", priority: "Alta", done: false },
+          { id: 2, title: "Planejar matrícula das optativas do próximo semestre", priority: "Média", done: false }
+        ],
+        events: [
+          { id: 1, title: "Encontros Universitários UFC", date: "2026-11-10", notes: "Oportunidade de apresentação de trabalho e horas de extensão/complementares" }
+        ]
       };
     }
 
@@ -1318,222 +816,325 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getDefaultState();
         const parsed = JSON.parse(raw);
-        const def = getDefaultState();
-
-        // Merge disciplines safely by code so existing progress is preserved
-        const savedMap = new Map((parsed.disciplines || []).map(d => [d.code, d]));
-        const mergedDisciplines = def.disciplines.map(d => {
-          const prev = savedMap.get(d.code);
-          return prev ? { ...d, ...prev } : d;
-        });
-
-        return {
-          disciplines: mergedDisciplines,
-          hours: Array.isArray(parsed.hours) ? parsed.hours.map(normalizeHourRecord) : [],
-          tcc: Array.isArray(parsed.tcc) && parsed.tcc.length ? parsed.tcc : def.tcc,
-          events: Array.isArray(parsed.events) ? parsed.events : [],
-          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
-          updatedAt: parsed.updatedAt || null
-        };
+        if (!parsed.subjects || parsed.subjects.length !== 74) return getDefaultState();
+        return parsed;
       } catch (e) {
-        console.error("Erro ao carregar estado:", e);
         return getDefaultState();
       }
     }
 
-    let state = loadState();
-    let workloadChartInstance = null;
-    let disciplinesChartInstance = null;
-
-    function saveState(showMsg = false) {
-      state.updatedAt = new Date().toISOString();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateSavedLabel();
-      renderAll();
-      if (showMsg) showToast("Alterações salvas automaticamente!");
-    }
-
-    function updateSavedLabel() {
-      const el = document.getElementById("lastSavedLabel");
-      if (!el) return;
-      if (state.updatedAt) {
-        const dt = new Date(state.updatedAt);
-        el.textContent = "Salvo às " + dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-      } else {
-        el.textContent = "Salvo automaticamente no navegador";
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error("Erro ao salvar no localStorage:", e);
       }
     }
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    // ==================== NOTIFICAÇÕES TOAST & MODAL ====================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const bgClass = type === "success" ? "bg-blue-900 border-blue-700" : "bg-slate-900 border-slate-700";
+      toast.className = `${bgClass} text-white border px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
     }
 
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabId);
+    function showConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById("confirm-modal");
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      const close = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      };
+
+      const cancelBtn = document.getElementById("confirm-cancel-btn");
+      const okBtn = document.getElementById("confirm-ok-btn");
+
+      const newCancel = cancelBtn.cloneNode(true);
+      const newOk = okBtn.cloneNode(true);
+      cancelBtn.parentNode.replaceChild(newCancel, cancelBtn);
+      okBtn.parentNode.replaceChild(newOk, okBtn);
+
+      newCancel.addEventListener("click", close);
+      newOk.addEventListener("click", () => {
+        close();
+        onConfirm();
       });
+    }
+
+    // ==================== NAVEGAÇÃO ENTRE ABAS ====================
+    function switchTab(tabKey) {
       document.querySelectorAll(".tab-panel").forEach(panel => {
-        panel.classList.toggle("active", panel.id === "tab-" + tabId);
+        panel.classList.add("hidden");
       });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+      document.getElementById(`tab-${tabKey}`).classList.remove("hidden");
 
-    function formatHours(val) {
-      const num = Number(val) || 0;
-      return Number.isInteger(num) ? `${num}h` : `${num.toFixed(1).replace(".", ",")}h`;
-    }
-
-    function isApprovedStatus(status) {
-      return status === "Deferida" || status === "Integralizada";
-    }
-
-    function computeMetrics() {
-      const totalDisc = state.disciplines.length;
-      const doneDisc = state.disciplines.filter(d => d.status === "Concluída").length;
-      const doingDisc = state.disciplines.filter(d => d.status === "Em andamento").length;
-      const todoDisc = state.disciplines.filter(d => d.status === "Não iniciada").length;
-
-      const pendingTasks = state.tasks.filter(t => t.status !== "Concluída").length;
-      const doneTasks = state.tasks.filter(t => t.status === "Concluída").length;
-
-      const totalEvents = state.events.length;
-      const eventsHours = state.events.reduce((acc, ev) => acc + (Number(ev.hours) || 0), 0);
-
-      const tccRealizedHours = state.tcc
-        .filter(item => item.type === "Horas realizadas")
-        .reduce((acc, item) => acc + (Number(item.hours) || 0), 0);
-
-      const estagioDone = state.disciplines.some(d => d.code === "ED0396" && d.status === "Concluída");
-      const tccDiscDone = state.disciplines.some(d => d.code === "ED0211" && d.status === "Concluída");
-
-      const sumApprovedByCat = (cat) => state.hours
-        .filter(h => h.category === cat && isApprovedStatus(h.status))
-        .reduce((acc, h) => acc + (Number(h.approvedHours) || 0), 0);
-
-      const sumRequestedByCat = (cat) => state.hours
-        .filter(h => h.category === cat)
-        .reduce((acc, h) => acc + (Number(h.requestedHours) || 0), 0);
-
-      const acApproved = sumApprovedByCat("Atividade complementar");
-      const acRequested = sumRequestedByCat("Atividade complementar");
-      const extApproved = sumApprovedByCat("Extensão") + eventsHours;
-      const extRequested = sumRequestedByCat("Extensão") + eventsHours;
-
-      const workload = WORKLOAD_RULES.map(rule => {
-        let realized = 0;
-        if (rule.category === "Atividades complementares") {
-          realized = acApproved;
-        } else if (rule.category === "Extensão") {
-          realized = extApproved;
-        } else if (rule.category === "Estágio supervisionado") {
-          realized = sumApprovedByCat("Estágio supervisionado") + (estagioDone ? 80 : 0);
-        } else if (rule.category === "TCC") {
-          realized = sumApprovedByCat("TCC") + tccRealizedHours + (tccDiscDone ? 128 : 0);
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        if (btn.dataset.tab === tabKey) {
+          btn.classList.remove("tab-btn-inactive");
+          btn.classList.add("tab-btn-active");
+        } else {
+          btn.classList.remove("tab-btn-active");
+          btn.classList.add("tab-btn-inactive");
         }
-        const missing = Math.max(0, rule.required - realized);
-        const pct = rule.required > 0 ? Math.min(100, (realized / rule.required) * 100) : 0;
-        return { ...rule, realized, missing, pct };
       });
 
-      const acPending = Math.max(0, 64 - acApproved);
-      const extPending = Math.max(0, 300 - extApproved);
-      const totalDeferido = acApproved + extApproved;
-      const totalSolicitado = acRequested + extRequested;
-      const totalPendenteCred = acPending + extPending;
-      const elegivelIntegralizacao = totalDeferido >= totalPendenteCred;
+      if (tabKey === "overview") {
+        updateDashboardMetrics();
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // ==================== CÁLCULOS E ATUALIZAÇÃO DO PAINEL ====================
+    function calculateAcademicMetrics() {
+      const specialCodes = ["ADM0001", "EXT0097", "ED0396", "ED0211"];
+
+      // Horas de certificados validados por categoria
+      const certHours = {
+        "Atividades complementares": 0,
+        "Extensão": 0,
+        "Estágio supervisionado": 0,
+        "TCC": 0
+      };
+      appState.certificates.forEach(cert => {
+        if (cert.status === "Validado" && certHours[cert.category] !== undefined) {
+          certHours[cert.category] += Number(cert.hours) || 0;
+        }
+      });
+
+      // Horas das etapas de TCC
+      const tccStepsHours = appState.tccSteps.reduce((acc, s) => acc + (Number(s.hours) || 0), 0);
+      const tccCompletedSteps = appState.tccSteps.filter(s => s.status === "Concluída").length;
+
+      // Análise das 74 disciplinas
+      let regularObrigCompletedHours = 0; // Meta: 1.472h (23 disciplinas x 64h)
+      let optativasCompletedHours = 0;    // Meta: 960h (15 optativas x 64h)
+      let obrigCompletedCount = 0;
+      let optCompletedCount = 0;
+      let inProgressCount = 0;
+      let inProgressHours = 0;
+
+      const specialSubjectStatus = {};
+
+      appState.subjects.forEach(sub => {
+        if (specialCodes.includes(sub.c)) {
+          specialSubjectStatus[sub.c] = sub.st;
+        }
+
+        if (sub.st === "Concluída") {
+          if (sub.t === "Obrigatória") {
+            obrigCompletedCount++;
+            if (!specialCodes.includes(sub.c)) {
+              regularObrigCompletedHours += sub.ch;
+            }
+          } else {
+            optCompletedCount++;
+            optativasCompletedHours += sub.ch;
+          }
+        } else if (sub.st === "Em andamento") {
+          inProgressCount++;
+          inProgressHours += sub.ch;
+        }
+      });
+
+      // Consolidação das 4 categorias específicas (se a disciplina na matriz foi marcada como Concluída, garante no mínimo a meta ou soma com certificados)
+      const compHours = specialSubjectStatus["ADM0001"] === "Concluída"
+        ? Math.max(64, certHours["Atividades complementares"])
+        : certHours["Atividades complementares"];
+
+      const extHours = specialSubjectStatus["EXT0097"] === "Concluída"
+        ? Math.max(300, certHours["Extensão"])
+        : certHours["Extensão"];
+
+      const estHours = specialSubjectStatus["ED0396"] === "Concluída"
+        ? Math.max(80, certHours["Estágio supervisionado"])
+        : certHours["Estágio supervisionado"];
+
+      const tccHours = specialSubjectStatus["ED0211"] === "Concluída"
+        ? Math.max(128, certHours["TCC"] + tccStepsHours)
+        : (certHours["TCC"] + tccStepsHours);
+
+      // Total realizado considerando tetos de integralização para o percentual oficial (3.004h)
+      const effectiveOptHours = Math.min(960, optativasCompletedHours);
+      const effectiveCompHours = Math.min(64, compHours);
+      const effectiveExtHours = Math.min(300, extHours);
+      const effectiveEstHours = Math.min(80, estHours);
+      const effectiveTccHours = Math.min(128, tccHours);
+
+      const totalRealizedHours =
+        regularObrigCompletedHours +
+        optativasCompletedHours +
+        compHours +
+        extHours +
+        estHours +
+        tccHours;
+
+      const totalEffectiveForDegree =
+        regularObrigCompletedHours +
+        effectiveOptHours +
+        effectiveCompHours +
+        effectiveExtHours +
+        effectiveEstHours +
+        effectiveTccHours;
+
+      const totalPct = Math.min(100, (totalEffectiveForDegree / 3004) * 100);
+      const pendingTasksCount = appState.tasks.filter(t => !t.done).length;
 
       return {
-        totalDisc, doneDisc, doingDisc, todoDisc,
-        pendingTasks, doneTasks, totalEvents, eventsHours,
-        tccRealizedHours, workload,
-        acApproved, acRequested, acPending,
-        extApproved, extRequested, extPending,
-        totalDeferido, totalSolicitado, totalPendenteCred,
-        elegivelIntegralizacao
+        regularObrigCompletedHours,
+        optativasCompletedHours,
+        obrigCompletedCount,
+        optCompletedCount,
+        totalDisciplinesCompleted: obrigCompletedCount + optCompletedCount,
+        inProgressCount,
+        inProgressHours,
+        compHours,
+        extHours,
+        estHours,
+        tccHours,
+        tccCompletedSteps,
+        pendingTasksCount,
+        totalRealizedHours,
+        totalEffectiveForDegree,
+        totalPct
       };
     }
 
-    function renderPainel() {
-      const m = computeMetrics();
-      const discPct = m.totalDisc > 0 ? ((m.doneDisc / m.totalDisc) * 100).toFixed(1).replace(".", ",") : "0";
+    function updateDashboardMetrics() {
+      const m = calculateAcademicMetrics();
 
-      document.getElementById("kpiDiscDone").textContent = `${m.doneDisc} / ${m.totalDisc}`;
-      document.getElementById("kpiDiscPct").textContent = `${discPct}% da grade cadastrada`;
-      document.getElementById("kpiDiscDoing").textContent = m.doingDisc;
-      document.getElementById("kpiTasksPending").textContent = m.pendingTasks;
-      document.getElementById("kpiTasksDone").textContent = `${m.doneTasks} concluídas no planejamento`;
-      document.getElementById("kpiEventsCount").textContent = m.totalEvents;
-      document.getElementById("kpiEventsHours").textContent = `${formatHours(m.eventsHours)} em eventos/atividades`;
+      // KPI 1
+      document.getElementById("kpi-total-pct").textContent = `${m.totalPct.toFixed(1).replace(".", ",")}%`;
+      document.getElementById("kpi-total-hours").textContent = `${m.totalRealizedHours}h / 3.004h`;
+      document.getElementById("kpi-total-bar").style.width = `${m.totalPct}%`;
+      const remaining = Math.max(0, 3004 - m.totalEffectiveForDegree);
+      document.getElementById("kpi-total-remaining").textContent = remaining === 0
+        ? "Carga horária mínima integralizada!"
+        : `Faltam ${remaining}h para integralização`;
 
-      // Creditação / Integralização KPIs
-      document.getElementById("painelAcAprovadas").textContent = formatHours(m.acApproved);
-      document.getElementById("painelAcMetaSub").textContent = `Meta: 64h • Falta: ${formatHours(m.acPending)}`;
-      document.getElementById("painelExtAprovadas").textContent = formatHours(m.extApproved);
-      document.getElementById("painelExtMetaSub").textContent = `Meta: 300h • Falta: ${formatHours(m.extPending)}`;
-      document.getElementById("painelTotalDeferido").textContent = formatHours(m.totalDeferido);
-      document.getElementById("painelTotalSolicitadoSub").textContent = `Solicitado: ${formatHours(m.totalSolicitado)}`;
+      // KPI 2
+      document.getElementById("kpi-completed-count").textContent = m.totalDisciplinesCompleted;
+      document.getElementById("kpi-completed-sub").textContent = `${m.obrigCompletedCount}/27 obrig. • ${m.optCompletedCount} optativas`;
+      const discPct = Math.min(100, ((m.obrigCompletedCount + Math.min(15, m.optCompletedCount)) / 42) * 100);
+      document.getElementById("kpi-completed-bar").style.width = `${discPct}%`;
+      document.getElementById("kpi-completed-hours").textContent = `${m.regularObrigCompletedHours + m.optativasCompletedHours}h em disciplinas regulares/optativas`;
 
-      const elegEl = document.getElementById("painelElegivelIntegral");
-      const elegSub = document.getElementById("painelElegivelDetalhe");
-      if (m.elegivelIntegralizacao) {
-        elegEl.textContent = "Apto p/ Integralizar";
-        elegEl.style.color = "#0369a1";
-      } else {
-        elegEl.textContent = "Faltam horas pendentes";
-        elegEl.style.color = "#1e3a8a";
-      }
-      elegSub.textContent = `Deferidas (${formatHours(m.totalDeferido)}) vs. Pendentes (${formatHours(m.totalPendenteCred)})`;
+      // KPI 3
+      document.getElementById("kpi-inprogress-count").textContent = m.inProgressCount;
+      document.getElementById("kpi-inprogress-hours").textContent = `${m.inProgressHours}h matriculadas`;
+      document.getElementById("kpi-inprogress-bar").style.width = `${Math.min(100, (m.inProgressCount / 8) * 100)}%`;
 
-      const tbody = document.getElementById("workloadTableBody");
-      tbody.innerHTML = m.workload.map(w => `
-        <tr>
-          <td><strong>${escapeHtml(w.category)}</strong></td>
-          <td>${formatHours(w.required)}</td>
-          <td>${formatHours(w.realized)}</td>
-          <td>${formatHours(w.missing)}</td>
-          <td><strong>${w.pct.toFixed(1).replace(".", ",")}%</strong></td>
-          <td>
-            <div class="progress-track">
-              <div class="progress-fill" style="width:${w.pct.toFixed(1)}%"></div>
-            </div>
-          </td>
-          <td style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(w.guide)}</td>
-        </tr>
-      `).join("");
+      // KPI 4
+      document.getElementById("kpi-tcc-steps").textContent = `${m.tccCompletedSteps}/10`;
+      document.getElementById("kpi-pending-tasks").textContent = `${m.pendingTasksCount} tarefas abertas`;
+      document.getElementById("kpi-tcc-bar").style.width = `${(m.tccCompletedSteps / 10) * 100}%`;
+      document.getElementById("kpi-tcc-sub").textContent = `${Math.round((m.tccCompletedSteps / 10) * 100)}% do cronograma do TCC concluído`;
+
+      // Painel de Carga Horária Específica
+      updateSpecificBar("comp", m.compHours, 64);
+      updateSpecificBar("ext", m.extHours, 300);
+      updateSpecificBar("est", m.estHours, 80);
+      updateSpecificBar("tcc", m.tccHours, 128);
+
+      // Resumo Donut
+      document.getElementById("donut-realized-badge").textContent = `${m.totalRealizedHours}h realizadas`;
+      document.getElementById("cat-obrig-text").textContent = `${m.regularObrigCompletedHours} / 1.472h`;
+      document.getElementById("cat-opt-text").textContent = `${m.optativasCompletedHours} / 960h`;
+      document.getElementById("cat-ext-text").textContent = `${m.extHours} / 300h`;
+      document.getElementById("cat-tcc-text").textContent = `${m.tccHours} / 128h`;
+      document.getElementById("cat-est-text").textContent = `${m.estHours} / 80h`;
+      document.getElementById("cat-comp-text").textContent = `${m.compHours} / 64h`;
 
       renderCharts(m);
     }
 
-    function renderCharts(m) {
-      const ctxW = document.getElementById("workloadChart");
-      const ctxD = document.getElementById("disciplinesChart");
-      if (!ctxW || !ctxD || typeof Chart === "undefined") return;
+    function updateSpecificBar(key, current, target) {
+      const pct = Math.min(100, Math.round((current / target) * 100));
+      document.getElementById(`spec-${key}-val`).textContent = current;
+      document.getElementById(`spec-${key}-pct`).textContent = `${pct}%`;
+      document.getElementById(`spec-${key}-bar`).style.width = `${pct}%`;
+    }
 
-      const labels = m.workload.map(w => w.category);
-      const reqData = m.workload.map(w => w.required);
-      const realData = m.workload.map(w => w.realized);
+    // ==================== GRÁFICOS (CHART.JS EM PALETA AZUL E CINZA) ====================
+    function renderCharts(metrics) {
+      const globalFilter = document.getElementById("global-semester-filter").value;
+      const allLabels = ["1º Semestre", "2º Semestre", "3º Semestre", "4º Semestre", "5º Semestre", "6º Semestre", "8º Semestre", "Optativas"];
+      const labels = globalFilter === "Todos" ? allLabels : [globalFilter];
 
-      if (workloadChartInstance) workloadChartInstance.destroy();
-      workloadChartInstance = new Chart(ctxW, {
+      const completedSeries = [];
+      const inProgressSeries = [];
+      const notStartedSeries = [];
+
+      labels.forEach(sem => {
+        const subs = appState.subjects.filter(s => s.s === sem);
+        let cHours = 0;
+        let pHours = 0;
+        let nHours = 0;
+
+        subs.forEach(sub => {
+          if (sub.st === "Concluída") cHours += sub.ch;
+          else if (sub.st === "Em andamento") pHours += sub.ch;
+          else nHours += sub.ch;
+        });
+
+        // Para Optativas, compara com a meta de 960h exigidas na matriz (não a soma total de todas as 47 ofertas)
+        if (sem === "Optativas") {
+          const targetOpt = 960;
+          const remainingOpt = Math.max(0, targetOpt - cHours - pHours);
+          completedSeries.push(cHours);
+          inProgressSeries.push(pHours);
+          notStartedSeries.push(remainingOpt);
+        } else {
+          completedSeries.push(cHours);
+          inProgressSeries.push(pHours);
+          notStartedSeries.push(nHours);
+        }
+      });
+
+      const ctxBar = document.getElementById("semesterChart").getContext("2d");
+      if (semesterChartInstance) semesterChartInstance.destroy();
+
+      semesterChartInstance = new Chart(ctxBar, {
         type: "bar",
         data: {
-          labels,
+          labels: labels.map(l => l.replace(" Semestre", "º Sem").replace("ºº", "º")),
           datasets: [
             {
-              label: "Exigido (h)",
-              data: reqData,
-              backgroundColor: "#94a3b8",
-              borderRadius: 6
+              label: "Concluída (h)",
+              data: completedSeries,
+              backgroundColor: "#1E3A8A", // Azul marinho profundo
+              borderRadius: 4
             },
             {
-              label: "Realizado (h)",
-              data: realData,
-              backgroundColor: "#1d4ed8",
-              borderRadius: 6
+              label: "Em Andamento (h)",
+              data: inProgressSeries,
+              backgroundColor: "#0284C7", // Azul sky intenso
+              borderRadius: 4
+            },
+            {
+              label: "Não Iniciada / Meta Restante (h)",
+              data: notStartedSeries,
+              backgroundColor: "#CBD5E1", // Cinza ardósia claro
+              borderRadius: 4
             }
           ]
         },
@@ -1541,473 +1142,498 @@
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: "bottom", labels: { color: "#334155", font: { size: 12 } } }
+            legend: {
+              position: "bottom",
+              labels: {
+                color: "#334155",
+                font: { family: "Inter", size: 11, weight: "600" },
+                boxWidth: 12,
+                usePointStyle: true
+              }
+            },
+            tooltip: {
+              backgroundColor: "#0F172A",
+              titleFont: { family: "Inter", size: 12 },
+              bodyFont: { family: "Inter", size: 12 },
+              callbacks: {
+                label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}h`
+              }
+            }
           },
           scales: {
-            x: { ticks: { color: "#475569", font: { size: 11 } }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: "#475569" }, grid: { color: "#e2e8f0" } }
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { color: "#475569", font: { family: "Inter", size: 11, weight: "600" } }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              grid: { color: "#E2E8F0" },
+              ticks: {
+                color: "#64748B",
+                font: { family: "Inter", size: 11 },
+                callback: val => `${val}h`
+              }
+            }
           }
         }
       });
 
-      if (disciplinesChartInstance) disciplinesChartInstance.destroy();
-      disciplinesChartInstance = new Chart(ctxD, {
+      // Gráfico Donut: Distribuição Exigida (3.004h) vs Realizada
+      const ctxDonut = document.getElementById("categoryDonutChart").getContext("2d");
+      if (categoryDonutInstance) categoryDonutInstance.destroy();
+
+      categoryDonutInstance = new Chart(ctxDonut, {
         type: "doughnut",
         data: {
-          labels: ["Concluída", "Em andamento", "Não iniciada"],
+          labels: [
+            "Obrigatórias (1.472h)",
+            "Optativas (960h)",
+            "Extensão (300h)",
+            "TCC (128h)",
+            "Estágio (80h)",
+            "Ativ. Complementares (64h)"
+          ],
           datasets: [{
-            data: [m.doneDisc, m.doingDisc, m.todoDisc],
-            backgroundColor: ["#0f233c", "#3b82f6", "#cbd5e1"],
-            borderColor: "#ffffff",
-            borderWidth: 2
+            data: [1472, 960, 300, 128, 80, 64],
+            backgroundColor: [
+              "#0F172A", // Azul-ardósia escuro
+              "#1E3A8A", // Azul marinho
+              "#2563EB", // Azul royal
+              "#0284C7", // Azul sky
+              "#64748B", // Cinza ardósia médio
+              "#94A3B8"  // Cinza azulado claro
+            ],
+            borderColor: "#FFFFFF",
+            borderWidth: 2,
+            hoverOffset: 6
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: "62%",
+          cutout: "66%",
           plugins: {
-            legend: { position: "bottom", labels: { color: "#334155", font: { size: 12 } } }
+            legend: {
+              position: "right",
+              labels: {
+                color: "#334155",
+                font: { family: "Inter", size: 11, weight: "500" },
+                boxWidth: 11,
+                padding: 10
+              }
+            },
+            tooltip: {
+              backgroundColor: "#0F172A",
+              callbacks: {
+                label: ctx => {
+                  const pct = ((ctx.raw / 3004) * 100).toFixed(1);
+                  return ` ${ctx.label}: ${pct}% da matriz`;
+                }
+              }
+            }
           }
         }
       });
     }
 
-    function renderDisciplinas() {
-      const q = (document.getElementById("discSearch")?.value || "").toLowerCase().trim();
-      const semFilter = document.getElementById("discSemesterFilter")?.value || "";
-      const typeFilter = document.getElementById("discTypeFilter")?.value || "";
-      const statusFilter = document.getElementById("discStatusFilter")?.value || "";
+    // ==================== ABA 2: MAPA DE DISCIPLINAS ====================
+    function renderSubjectsTable() {
+      const search = document.getElementById("filter-search").value.trim().toLowerCase();
+      const semFilter = document.getElementById("filter-semester").value;
+      const typeFilter = document.getElementById("filter-type").value;
+      const statusFilter = document.getElementById("filter-status").value;
 
-      const doneCount = state.disciplines.filter(d => d.status === "Concluída").length;
-      document.getElementById("discSummaryBadge").textContent = `${doneCount} / ${state.disciplines.length} concluídas`;
-
-      const filtered = state.disciplines.filter(d => {
-        const matchQ = !q || d.code.toLowerCase().includes(q) || d.name.toLowerCase().includes(q);
-        const matchSem = !semFilter || d.sem === semFilter;
-        const matchType = !typeFilter || d.type === typeFilter;
-        const matchSt = !statusFilter || d.status === statusFilter;
-        return matchQ && matchSem && matchType && matchSt;
+      const filtered = appState.subjects.filter(sub => {
+        const matchSearch = sub.c.toLowerCase().includes(search) || sub.n.toLowerCase().includes(search);
+        const matchSem = semFilter === "Todos" || sub.s === semFilter;
+        const matchType = typeFilter === "Todas" || sub.t === typeFilter;
+        const matchStatus = statusFilter === "Todos" || sub.st === statusFilter;
+        return matchSearch && matchSem && matchType && matchStatus;
       });
 
-      const tbody = document.getElementById("disciplinesTableBody");
-      tbody.innerHTML = filtered.map(d => {
-        const pillClass = d.status === "Concluída" ? "pill-done" : (d.status === "Em andamento" ? "pill-doing" : "pill-todo");
-        return `
+      document.getElementById("subjects-filtered-badge").textContent = `Exibindo ${filtered.length} de ${appState.subjects.length} disciplinas`;
+
+      const tbody = document.getElementById("subjects-table-body");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
           <tr>
-            <td><strong>${escapeHtml(d.code)}</strong></td>
-            <td>${escapeHtml(d.name)}</td>
-            <td>${escapeHtml(d.sem)}</td>
-            <td>${escapeHtml(d.type)}</td>
-            <td>${d.ch}h</td>
-            <td>
-              <select onchange="updateDiscipline('${d.code}', 'status', this.value)" class="${pillClass}" style="font-weight:700;">
-                <option value="Não iniciada" ${d.status === "Não iniciada" ? "selected" : ""}>Não iniciada</option>
-                <option value="Em andamento" ${d.status === "Em andamento" ? "selected" : ""}>Em andamento</option>
-                <option value="Concluída" ${d.status === "Concluída" ? "selected" : ""}>Concluída</option>
-              </select>
+            <td colspan="8" class="py-10 text-center text-slate-500 text-sm">
+              Nenhuma disciplina encontrada para os filtros selecionados.
             </td>
-            <td><input type="text" class="input-sm" value="${escapeAttr(d.period)}" placeholder="Ex: 2025.1" onchange="updateDiscipline('${d.code}', 'period', this.value)" /></td>
-            <td><input type="text" class="input-xs" value="${escapeAttr(d.grade)}" placeholder="Nota" onchange="updateDiscipline('${d.code}', 'grade', this.value)" /></td>
-            <td><input type="text" value="${escapeAttr(d.notes)}" placeholder="Observações..." onchange="updateDiscipline('${d.code}', 'notes', this.value)" /></td>
           </tr>
         `;
-      }).join("");
-    }
-
-    function updateDiscipline(code, field, value) {
-      const item = state.disciplines.find(d => d.code === code);
-      if (!item) return;
-      item[field] = value;
-      saveState(true);
-    }
-
-    function addHourRecord() {
-      const reqNumber = document.getElementById("solNum").value.trim();
-      const date = document.getElementById("solDate").value;
-      const title = document.getElementById("solTitle").value.trim();
-      const activityType = document.getElementById("solTipoAtividade").value.trim();
-      const participation = document.getElementById("solParticipacao").value.trim();
-      const category = document.getElementById("solCategory").value;
-      const requestedHours = parseFloat(document.getElementById("solHoursReq").value);
-      const approvedHours = parseFloat(document.getElementById("solHoursApp").value);
-      const status = document.getElementById("solStatus").value;
-      const orgCert = document.getElementById("solOrgCert").value.trim();
-
-      const finalApproved = !isNaN(approvedHours) && approvedHours >= 0
-        ? approvedHours
-        : (!isNaN(requestedHours) && requestedHours >= 0 ? requestedHours : 0);
-      const finalRequested = !isNaN(requestedHours) && requestedHours >= 0
-        ? requestedHours
-        : finalApproved;
-
-      if (!title && !reqNumber) {
-        showToast("Informe ao menos o Nº da Solicitação ou o Título da atividade.");
         return;
       }
 
-      state.hours.unshift({
-        id: Date.now() + Math.random(),
-        reqNumber,
-        date,
-        title: title || `Solicitação ${reqNumber}`,
-        activityType,
-        participation,
-        category,
-        requestedHours: finalRequested,
-        approvedHours: finalApproved,
-        status,
-        orgCert
-      });
-
-      ["solNum", "solDate", "solTitle", "solTipoAtividade", "solParticipacao", "solHoursReq", "solHoursApp", "solOrgCert"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-      saveState(true);
-    }
-
-    function deleteHourRecord(id) {
-      state.hours = state.hours.filter(h => h.id !== id);
-      saveState(true);
-    }
-
-    function renderHours() {
-      const totalApproved = state.hours
-        .filter(h => isApprovedStatus(h.status))
-        .reduce((acc, h) => acc + (Number(h.approvedHours) || 0), 0);
-      const totalRequested = state.hours
-        .reduce((acc, h) => acc + (Number(h.requestedHours) || 0), 0);
-
-      document.getElementById("horasTotalBadge").textContent = `${formatHours(totalApproved)} aprovadas (Deferidas)`;
-      document.getElementById("horasSolicitadasBadge").textContent = `${formatHours(totalRequested)} solicitadas`;
-
-      const tbody = document.getElementById("hoursTableBody");
-      if (!state.hours.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhuma solicitação de creditação registrada ainda. Use o formulário acima para adicionar.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = state.hours.map(h => {
-        const pillClass = isApprovedStatus(h.status) ? "pill-done" : (h.status === "Em análise" ? "pill-doing" : "pill-todo");
-        return `
-          <tr>
-            <td>
-              <strong>${escapeHtml(h.reqNumber || "—")}</strong><br/>
-              <span style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(h.date || "")}</span>
-            </td>
-            <td>
-              <strong>${escapeHtml(h.title)}</strong><br/>
-              <span style="font-size:0.78rem; color:var(--text-secondary);">
-                ${h.activityType ? `Tipo: ${escapeHtml(h.activityType)} • ` : ""}
-                ${h.participation ? `Part.: ${escapeHtml(h.participation)} • ` : ""}
-                <strong>Aproveitamento: ${escapeHtml(h.category)}</strong>
-              </span>
-            </td>
-            <td>
-              <span style="color:var(--blue-700); font-weight:700;">${formatHours(h.requestedHours)} Solicitadas</span> /
-              <span style="color:#0f766e; font-weight:700;">${formatHours(h.approvedHours)} Aprovadas</span>
-            </td>
-            <td>
-              <select class="${pillClass}" style="font-weight:700;" onchange="updateHourField(${h.id}, 'status', this.value)">
-                <option value="Deferida" ${h.status === "Deferida" ? "selected" : ""}>Deferida</option>
-                <option value="Em análise" ${h.status === "Em análise" ? "selected" : ""}>Em análise</option>
-                <option value="Indeferida" ${h.status === "Indeferida" ? "selected" : ""}>Indeferida</option>
-                <option value="Integralizada" ${h.status === "Integralizada" ? "selected" : ""}>Integralizada</option>
-              </select>
-            </td>
-            <td>${escapeHtml(h.orgCert || "")}</td>
-            <td><button class="btn btn-secondary" onclick="deleteHourRecord(${h.id})">Excluir</button></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function updateHourField(id, field, value) {
-      const item = state.hours.find(h => h.id === id);
-      if (!item) return;
-      item[field] = value;
-      saveState(true);
-    }
-
-    function addTccRow() {
-      const stage = document.getElementById("tccStage").value.trim();
-      if (!stage) {
-        showToast("Informe a etapa ou atividade do TCC.");
-        return;
-      }
-      state.tcc.push({
-        stage,
-        type: document.getElementById("tccType").value,
-        hours: parseFloat(document.getElementById("tccHours").value) || 0,
-        status: document.getElementById("tccStatus").value,
-        deadline: document.getElementById("tccDeadline").value,
-        doneDate: document.getElementById("tccStatus").value === "Concluída" ? new Date().toISOString().slice(0, 10) : "",
-        advisor: document.getElementById("tccAdvisor").value.trim(),
-        notes: ""
-      });
-      ["tccStage", "tccHours", "tccDeadline", "tccAdvisor"].forEach(id => document.getElementById(id).value = "");
-      saveState(true);
-    }
-
-    function deleteTccRow(idx) {
-      state.tcc.splice(idx, 1);
-      saveState(true);
-    }
-
-    function updateTccField(idx, field, value) {
-      if (!state.tcc[idx]) return;
-      state.tcc[idx][field] = field === "hours" ? (parseFloat(value) || 0) : value;
-      if (field === "status" && value === "Concluída" && !state.tcc[idx].doneDate) {
-        state.tcc[idx].doneDate = new Date().toISOString().slice(0, 10);
-      }
-      saveState(true);
-    }
-
-    function renderTcc() {
-      const tccHours = state.tcc
-        .filter(item => item.type === "Horas realizadas")
-        .reduce((acc, item) => acc + (Number(item.hours) || 0), 0);
-      document.getElementById("tccHoursBadge").textContent = `${formatHours(tccHours)} registradas no TCC`;
-
-      const tbody = document.getElementById("tccTableBody");
-      tbody.innerHTML = state.tcc.map((item, idx) => `
-        <tr>
-          <td><input type="text" value="${escapeAttr(item.stage)}" onchange="updateTccField(${idx}, 'stage', this.value)" /></td>
-          <td>
-            <select onchange="updateTccField(${idx}, 'type', this.value)">
-              <option value="Etapa" ${item.type === "Etapa" ? "selected" : ""}>Etapa</option>
-              <option value="Horas realizadas" ${item.type === "Horas realizadas" ? "selected" : ""}>Horas realizadas</option>
-            </select>
-          </td>
-          <td><input type="number" class="input-xs" min="0" step="0.5" value="${item.hours || 0}" onchange="updateTccField(${idx}, 'hours', this.value)" /></td>
-          <td>
-            <select onchange="updateTccField(${idx}, 'status', this.value)">
-              <option value="Não iniciada" ${item.status === "Não iniciada" ? "selected" : ""}>Não iniciada</option>
-              <option value="Em andamento" ${item.status === "Em andamento" ? "selected" : ""}>Em andamento</option>
-              <option value="Concluída" ${item.status === "Concluída" ? "selected" : ""}>Concluída</option>
-            </select>
-          </td>
-          <td><input type="date" value="${escapeAttr(item.deadline)}" onchange="updateTccField(${idx}, 'deadline', this.value)" /></td>
-          <td><input type="date" value="${escapeAttr(item.doneDate)}" onchange="updateTccField(${idx}, 'doneDate', this.value)" /></td>
-          <td><input type="text" class="input-sm" value="${escapeAttr(item.advisor)}" onchange="updateTccField(${idx}, 'advisor', this.value)" /></td>
-          <td><input type="text" value="${escapeAttr(item.notes)}" placeholder="Próximos passos..." onchange="updateTccField(${idx}, 'notes', this.value)" /></td>
-          <td><button class="btn btn-secondary" onclick="deleteTccRow(${idx})">Excluir</button></td>
-        </tr>
-      `).join("");
-    }
-
-    function addEventRow() {
-      const name = document.getElementById("evName").value.trim();
-      if (!name) {
-        showToast("Informe o nome do evento ou oportunidade.");
-        return;
-      }
-      state.events.unshift({
-        id: Date.now() + Math.random(),
-        date: document.getElementById("evDate").value,
-        type: document.getElementById("evType").value,
-        name,
-        org: document.getElementById("evOrg").value.trim(),
-        format: document.getElementById("evFormat").value,
-        result: document.getElementById("evResult").value.trim(),
-        hours: parseFloat(document.getElementById("evHours").value) || 0,
-        link: document.getElementById("evLink").value.trim(),
-        notes: document.getElementById("evNotes").value.trim()
-      });
-      ["evDate", "evName", "evOrg", "evResult", "evHours", "evLink", "evNotes"].forEach(id => document.getElementById(id).value = "");
-      saveState(true);
-    }
-
-    function deleteEventRow(id) {
-      state.events = state.events.filter(e => e.id !== id);
-      saveState(true);
-    }
-
-    function renderEvents() {
-      document.getElementById("eventsCountBadge").textContent = `${state.events.length} ${state.events.length === 1 ? "registro" : "registros"}`;
-      const tbody = document.getElementById("eventsTableBody");
-      if (!state.events.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhum evento ou oportunidade registrado ainda.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = state.events.map(ev => `
-        <tr>
-          <td>${escapeHtml(ev.date || "—")}</td>
-          <td><span class="pill pill-doing">${escapeHtml(ev.type)}</span></td>
-          <td><strong>${escapeHtml(ev.name)}</strong></td>
-          <td>${escapeHtml(ev.org || "—")}</td>
-          <td>${escapeHtml(ev.format)}</td>
-          <td>${escapeHtml(ev.result || "—")}</td>
-          <td>${formatHours(ev.hours)}</td>
-          <td>${escapeHtml(ev.link || "—")}</td>
-          <td>${escapeHtml(ev.notes || "—")}</td>
-          <td><button class="btn btn-secondary" onclick="deleteEventRow(${ev.id})">Excluir</button></td>
-        </tr>
-      `).join("");
-    }
-
-    function addTaskRow() {
-      const title = document.getElementById("taskTitle").value.trim();
-      if (!title) {
-        showToast("Digite a descrição da tarefa.");
-        return;
-      }
-      const status = document.getElementById("taskStatus").value;
-      state.tasks.unshift({
-        id: Date.now() + Math.random(),
-        title,
-        area: document.getElementById("taskArea").value.trim() || "Geral",
-        priority: document.getElementById("taskPriority").value,
-        due: document.getElementById("taskDue").value,
-        status,
-        nextAction: document.getElementById("taskNext").value.trim(),
-        doneDate: status === "Concluída" ? new Date().toISOString().slice(0, 10) : "",
-        notes: document.getElementById("taskNotes").value.trim()
-      });
-      ["taskTitle", "taskArea", "taskDue", "taskNext", "taskNotes"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("taskStatus").value = "Pendente";
-      document.getElementById("taskPriority").value = "Média";
-      saveState(true);
-    }
-
-    function updateTaskField(id, field, value) {
-      const task = state.tasks.find(t => t.id === id);
-      if (!task) return;
-      task[field] = value;
-      if (field === "status") {
-        task.doneDate = value === "Concluída" ? (task.doneDate || new Date().toISOString().slice(0, 10)) : "";
-      }
-      saveState(true);
-    }
-
-    function deleteTaskRow(id) {
-      state.tasks = state.tasks.filter(t => t.id !== id);
-      saveState(true);
-    }
-
-    function renderTasks() {
-      const pending = state.tasks.filter(t => t.status !== "Concluída").length;
-      document.getElementById("tasksSummaryBadge").textContent = `${pending} ${pending === 1 ? "pendente" : "pendentes"}`;
-
-      const q = (document.getElementById("taskSearch")?.value || "").toLowerCase().trim();
-      const stFilter = document.getElementById("taskStatusFilter")?.value || "";
-      const prFilter = document.getElementById("taskPriorityFilter")?.value || "";
-
-      const filtered = state.tasks.filter(t => {
-        const matchQ = !q || t.title.toLowerCase().includes(q) || t.area.toLowerCase().includes(q) || (t.nextAction || "").toLowerCase().includes(q);
-        const matchSt = !stFilter || t.status === stFilter;
-        const matchPr = !prFilter || t.priority === prFilter;
-        return matchQ && matchSt && matchPr;
-      });
-
-      const tbody = document.getElementById("tasksTableBody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhuma tarefa encontrada com os filtros atuais.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(t => {
-        const pillClass = t.status === "Concluída" ? "pill-done" : (t.status === "Em andamento" ? "pill-doing" : "pill-todo");
-        return `
-          <tr>
-            <td><strong>${escapeHtml(t.title)}</strong></td>
-            <td>${escapeHtml(t.area)}</td>
-            <td>${escapeHtml(t.priority)}</td>
-            <td>${escapeHtml(t.due || "—")}</td>
-            <td>
-              <select class="${pillClass}" style="font-weight:700;" onchange="updateTaskField(${t.id}, 'status', this.value)">
-                <option value="Pendente" ${t.status === "Pendente" ? "selected" : ""}>Pendente</option>
-                <option value="Em andamento" ${t.status === "Em andamento" ? "selected" : ""}>Em andamento</option>
-                <option value="Concluída" ${t.status === "Concluída" ? "selected" : ""}>Concluída</option>
-              </select>
-            </td>
-            <td><input type="text" value="${escapeAttr(t.nextAction)}" onchange="updateTaskField(${t.id}, 'nextAction', this.value)" /></td>
-            <td>${escapeHtml(t.doneDate || "—")}</td>
-            <td><input type="text" value="${escapeAttr(t.notes)}" onchange="updateTaskField(${t.id}, 'notes', this.value)" /></td>
-            <td><button class="btn btn-secondary" onclick="deleteTaskRow(${t.id})">Excluir</button></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `progresso_academico_ufc_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Backup JSON exportado!");
-    }
-
-    function importJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const imported = JSON.parse(e.target.result);
-          if (!imported || typeof imported !== "object") throw new Error("Formato inválido");
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
-          state = loadState();
-          saveState(false);
-          showToast("Dados importados com sucesso!");
-        } catch (err) {
-          showToast("Arquivo JSON inválido.");
+      tbody.innerHTML = filtered.map(sub => {
+        let rowBg = "hover:bg-slate-50";
+        let selectStyle = "bg-slate-100 text-slate-700 border-slate-300";
+        if (sub.st === "Concluída") {
+          rowBg = "bg-blue-50/40 hover:bg-blue-50/70";
+          selectStyle = "bg-blue-900 text-white border-blue-900";
+        } else if (sub.st === "Em andamento") {
+          rowBg = "bg-sky-50/50 hover:bg-sky-50/80";
+          selectStyle = "bg-sky-600 text-white border-sky-600";
         }
-      };
-      reader.readAsText(file);
-      event.target.value = "";
+
+        const typeBadge = sub.t === "Obrigatória"
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-200 text-slate-800">Obrigatória</span>`
+          : `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-100 text-blue-900">Optativa</span>`;
+
+        return `
+          <tr class="${rowBg} transition">
+            <td class="py-3 px-4 font-mono text-xs font-bold text-blue-900 whitespace-nowrap">${sub.c}</td>
+            <td class="py-3 px-4 font-semibold text-slate-800 text-xs sm:text-sm">${sub.n}</td>
+            <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${sub.s}</td>
+            <td class="py-3 px-4 whitespace-nowrap">${typeBadge}</td>
+            <td class="py-3 px-4 text-center font-bold text-slate-700 text-xs whitespace-nowrap">${sub.ch}h</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <select onchange="updateSubjectField('${sub.c}', 'st', this.value)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border focus:outline-none cursor-pointer transition ${selectStyle}">
+                <option value="Não iniciada" class="bg-white text-slate-800" ${sub.st === "Não iniciada" ? "selected" : ""}>Não iniciada</option>
+                <option value="Em andamento" class="bg-white text-slate-800" ${sub.st === "Em andamento" ? "selected" : ""}>Em andamento</option>
+                <option value="Concluída" class="bg-white text-slate-800" ${sub.st === "Concluída" ? "selected" : ""}>Concluída</option>
+              </select>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <input type="text" value="${sub.period || ""}" placeholder="Ex: 2025.1" onchange="updateSubjectField('${sub.c}', 'period', this.value)" class="w-24 px-2 py-1 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-600 text-slate-700" />
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <input type="text" value="${sub.grade || ""}" placeholder="Ex: 9.2" onchange="updateSubjectField('${sub.c}', 'grade', this.value)" class="w-20 px-2 py-1 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-600 text-slate-700" />
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
-    function exportCSV() {
-      const rows = [["Codigo", "Disciplina", "Semestre", "Tipo", "CH", "Status", "Periodo", "Nota", "Observacoes"]];
-      state.disciplines.forEach(d => {
-        rows.push([d.code, d.name, d.sem, d.type, d.ch, d.status, d.period, d.grade, d.notes]);
+    function updateSubjectField(code, field, value) {
+      const idx = appState.subjects.findIndex(s => s.c === code);
+      if (idx === -1) return;
+      appState.subjects[idx][field] = value;
+      saveState();
+      renderSubjectsTable();
+      updateDashboardMetrics();
+      if (field === "st") {
+        showToast(`${code} marcada como "${value}".`, "success");
+      }
+    }
+
+    ["filter-search", "filter-semester", "filter-type", "filter-status"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderSubjectsTable);
+    });
+
+    // ==================== ABA 3: CARGA HORÁRIA & CERTIFICADOS ====================
+    function renderCertificates() {
+      const list = document.getElementById("cert-list");
+      const validatedTotal = appState.certificates
+        .filter(c => c.status === "Validado")
+        .reduce((acc, c) => acc + Number(c.hours || 0), 0);
+
+      document.getElementById("cert-total-badge").textContent = `${validatedTotal}h validadas`;
+
+      if (appState.certificates.length === 0) {
+        list.innerHTML = `
+          <div class="p-8 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50 text-slate-500 text-xs sm:text-sm">
+            Nenhum certificado ou atividade extra cadastrado ainda. Utilize o formulário ao lado para registrar suas horas.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = appState.certificates.map(cert => {
+        const isValid = cert.status === "Validado";
+        const badge = isValid
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-900 text-white">Validado</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">Em análise</span>`;
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded-md">${cert.category}</span>
+                ${badge}
+              </div>
+              <h4 class="text-sm font-bold text-slate-900">${cert.title}</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Instituição: ${cert.institution}</p>
+            </div>
+            <div class="flex items-center gap-3 self-end sm:self-center">
+              <span class="text-base font-extrabold text-slate-900">${cert.hours}h</span>
+              <button onclick="toggleCertStatus(${cert.id})" title="Alternar status" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer">
+                Alternar
+              </button>
+              <button onclick="deleteCertificate(${cert.id})" title="Excluir registro" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("cert-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const category = document.getElementById("cert-category").value;
+      const title = document.getElementById("cert-title").value.trim();
+      const hours = Number(document.getElementById("cert-hours").value);
+      const status = document.getElementById("cert-status").value;
+      const institution = document.getElementById("cert-institution").value.trim();
+
+      if (!title || hours <= 0) return;
+
+      appState.certificates.unshift({
+        id: Date.now(),
+        category,
+        title,
+        hours,
+        status,
+        institution
       });
-      const csvContent = rows.map(r => r.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
-      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+
+      saveState();
+      renderCertificates();
+      updateDashboardMetrics();
+      e.target.reset();
+      showToast("Registro de carga horária adicionado!", "success");
+    });
+
+    function toggleCertStatus(id) {
+      const cert = appState.certificates.find(c => c.id === id);
+      if (!cert) return;
+      cert.status = cert.status === "Validado" ? "Em análise" : "Validado";
+      saveState();
+      renderCertificates();
+      updateDashboardMetrics();
+    }
+
+    function deleteCertificate(id) {
+      appState.certificates = appState.certificates.filter(c => c.id !== id);
+      saveState();
+      renderCertificates();
+      updateDashboardMetrics();
+      showToast("Registro removido.");
+    }
+
+    // ==================== ABA 4: ACOMPANHAMENTO TCC ====================
+    function renderTccTable() {
+      const completed = appState.tccSteps.filter(s => s.status === "Concluída").length;
+      const totalHours = appState.tccSteps.reduce((acc, s) => acc + (Number(s.hours) || 0), 0);
+      const pct = Math.round((completed / 10) * 100);
+
+      document.getElementById("tcc-header-progress").textContent = `${completed} / 10 (${pct}%)`;
+      document.getElementById("tcc-header-hours").textContent = `${totalHours}h / 128h`;
+
+      const tbody = document.getElementById("tcc-table-body");
+      tbody.innerHTML = appState.tccSteps.map(step => {
+        let selectStyle = "bg-slate-100 text-slate-700 border-slate-300";
+        if (step.status === "Concluída") selectStyle = "bg-blue-900 text-white border-blue-900";
+        else if (step.status === "Em andamento") selectStyle = "bg-sky-600 text-white border-sky-600";
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-bold text-slate-500 text-xs">${String(step.id).padStart(2, "0")}</td>
+            <td class="py-3 px-4 font-semibold text-slate-800">${step.title}</td>
+            <td class="py-3 px-4">
+              <select onchange="updateTccStep(${step.id}, 'status', this.value)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border focus:outline-none cursor-pointer ${selectStyle}">
+                <option value="Não iniciada" class="bg-white text-slate-800" ${step.status === "Não iniciada" ? "selected" : ""}>Não iniciada</option>
+                <option value="Em andamento" class="bg-white text-slate-800" ${step.status === "Em andamento" ? "selected" : ""}>Em andamento</option>
+                <option value="Concluída" class="bg-white text-slate-800" ${step.status === "Concluída" ? "selected" : ""}>Concluída</option>
+              </select>
+            </td>
+            <td class="py-3 px-4">
+              <input type="date" value="${step.deadline || ""}" onchange="updateTccStep(${step.id}, 'deadline', this.value)" class="px-2.5 py-1 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-600 text-slate-700" />
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="0" max="128" value="${step.hours || 0}" onchange="updateTccStep(${step.id}, 'hours', Number(this.value))" class="w-20 px-2.5 py-1 text-xs font-bold bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-600 text-slate-800" />
+                <span class="text-xs text-slate-500">h</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function updateTccStep(id, field, value) {
+      const step = appState.tccSteps.find(s => s.id === id);
+      if (!step) return;
+      step[field] = value;
+      saveState();
+      renderTccTable();
+      updateDashboardMetrics();
+    }
+
+    // ==================== ABA 5: PLANEJAMENTO & EVENTOS ====================
+    function renderPlanning() {
+      // Tarefas
+      const tasksList = document.getElementById("tasks-list");
+      const pendingCount = appState.tasks.filter(t => !t.done).length;
+      document.getElementById("tasks-count-badge").textContent = `${pendingCount} pendentes`;
+
+      if (appState.tasks.length === 0) {
+        tasksList.innerHTML = `<p class="text-xs text-slate-500 text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-300">Nenhuma tarefa registrada.</p>`;
+      } else {
+        tasksList.innerHTML = appState.tasks.map(task => {
+          let prioBadge = "bg-slate-200 text-slate-700";
+          if (task.priority === "Alta") prioBadge = "bg-blue-900 text-white";
+          else if (task.priority === "Média") prioBadge = "bg-sky-100 text-sky-900 border border-sky-200";
+
+          return `
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+              <label class="flex items-center gap-3 cursor-pointer flex-1">
+                <input type="checkbox" ${task.done ? "checked" : ""} onchange="toggleTask(${task.id})" class="w-4 h-4 rounded border-slate-300 text-blue-900 focus:ring-blue-600 cursor-pointer" />
+                <span class="text-sm ${task.done ? "line-through text-slate-400" : "text-slate-800 font-medium"}">${task.title}</span>
+              </label>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${prioBadge}">${task.priority}</span>
+                <button onclick="deleteTask(${task.id})" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer" title="Excluir">✕</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Eventos
+      const eventsList = document.getElementById("events-list");
+      document.getElementById("events-count-badge").textContent = `${appState.events.length} registros`;
+
+      if (appState.events.length === 0) {
+        eventsList.innerHTML = `<p class="text-xs text-slate-500 text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-300">Nenhum evento acadêmico registrado.</p>`;
+      } else {
+        eventsList.innerHTML = appState.events.map(ev => {
+          const formattedDate = ev.date ? ev.date.split("-").reverse().join("/") : "Sem data";
+          return `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-100 text-blue-900">${formattedDate}</span>
+                  <h4 class="text-sm font-bold text-slate-900">${ev.title}</h4>
+                </div>
+                ${ev.notes ? `<p class="text-xs text-slate-600 mt-1">${ev.notes}</p>` : ""}
+              </div>
+              <button onclick="deleteEvent(${ev.id})" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer" title="Excluir">✕</button>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    document.getElementById("task-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const title = document.getElementById("task-title").value.trim();
+      const priority = document.getElementById("task-priority").value;
+      if (!title) return;
+      appState.tasks.unshift({ id: Date.now(), title, priority, done: false });
+      saveState();
+      renderPlanning();
+      updateDashboardMetrics();
+      e.target.reset();
+      showToast("Tarefa adicionada ao planejamento.", "success");
+    });
+
+    function toggleTask(id) {
+      const t = appState.tasks.find(item => item.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      saveState();
+      renderPlanning();
+      updateDashboardMetrics();
+    }
+
+    function deleteTask(id) {
+      appState.tasks = appState.tasks.filter(item => item.id !== id);
+      saveState();
+      renderPlanning();
+      updateDashboardMetrics();
+    }
+
+    document.getElementById("event-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const title = document.getElementById("event-title").value.trim();
+      const date = document.getElementById("event-date").value;
+      const notes = document.getElementById("event-notes").value.trim();
+      if (!title) return;
+      appState.events.unshift({ id: Date.now(), title, date, notes });
+      saveState();
+      renderPlanning();
+      e.target.reset();
+      showToast("Evento acadêmico registrado.", "success");
+    });
+
+    function deleteEvent(id) {
+      appState.events = appState.events.filter(item => item.id !== id);
+      saveState();
+      renderPlanning();
+    }
+
+    // ==================== FILTRO GLOBAL, RESET E EXPORTAÇÃO ====================
+    document.getElementById("global-semester-filter").addEventListener("change", e => {
+      const val = e.target.value;
+      document.getElementById("filter-semester").value = val;
+      renderSubjectsTable();
+      updateDashboardMetrics();
+    });
+
+    document.getElementById("btn-reset-data").addEventListener("click", () => {
+      showConfirmModal(
+        "Resetar Dados da Planilha",
+        "Isso apagará todas as edições locais (status das disciplinas, certificados, TCC e tarefas) e restaurará os dados originais de 'controle_progresso_academico.xlsx'. Deseja continuar?",
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          appState = getDefaultState();
+          saveState();
+          document.getElementById("global-semester-filter").value = "Todos";
+          document.getElementById("filter-semester").value = "Todos";
+          renderSubjectsTable();
+          renderCertificates();
+          renderTccTable();
+          renderPlanning();
+          updateDashboardMetrics();
+          showToast("Dados originais restaurados com sucesso.", "success");
+        }
+      );
+    });
+
+    document.getElementById("btn-export-report").addEventListener("click", () => {
+      const metrics = calculateAcademicMetrics();
+      const exportPayload = {
+        curso: "Bacharelado em Administração - UFC",
+        dataExportacao: new Date().toLocaleString("pt-BR"),
+        resumoIntegralizacao: {
+          cargaHorariaMinimaExigida: 3004,
+          cargaHorariaQuadroComponentes: 3008,
+          cargaHorariaRealizadaTotal: metrics.totalRealizedHours,
+          percentualConcluido: `${metrics.totalPct.toFixed(1)}%`,
+          disciplinasObrigatoriasConcluidas: `${metrics.obrigCompletedCount}/27`,
+          disciplinasOptativasConcluidas: metrics.optCompletedCount,
+          disciplinasEmAndamento: metrics.inProgressCount,
+          etapasTccConcluidas: `${metrics.tccCompletedSteps}/10`
+        },
+        dadosCompletos: appState
+      };
+
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `disciplinas_ufc_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `relatorio_progresso_academico_ufc_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      showToast("Planilha CSV de disciplinas exportada!");
-    }
+      showToast("Relatório JSON exportado com sucesso!", "success");
+    });
 
-    function resetAllData() {
-      if (!confirm("Deseja realmente resetar todos os dados salvos neste navegador para o estado inicial?")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      state = getDefaultState();
-      saveState(false);
-      showToast("Dados resetados para o padrão inicial.");
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
-
-    function renderAll() {
-      renderPainel();
-      renderDisciplinas();
-      renderHours();
-      renderTcc();
-      renderEvents();
-      renderTasks();
-      updateSavedLabel();
-    }
-
-    renderAll();
+    // ==================== INICIALIZAÇÃO ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderSubjectsTable();
+      renderCertificates();
+      renderTccTable();
+      renderPlanning();
+      updateDashboardMetrics();
+    });
   </script>
 </body>
 </html>
